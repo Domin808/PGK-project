@@ -128,14 +128,14 @@ namespace PGK.Tests
             Func<bool> isPointerOver = world.Session.Input.PointerOverUi;
             Assert.That(isPointerOver, Is.Not.Null);
 
-            foreach (VisualElement element in new[] { ui.StatusArea.Q<ValueBar>("health"), (VisualElement)Tile(SmallWorld.Item("Wood")) })
+            foreach (VisualElement element in new[] { ui.StatusArea.Q<ValueBar>("health"), (VisualElement)Tile(SmallWorld.Item("Wood")), ui.HintArea.Q("control-hints") })
             {
                 world.Mouse.MovePointer(SmallWorld.OnScreen(element));
                 yield return null;
                 Assert.That(isPointerOver(), Is.True, element.name);
             }
 
-            foreach (Vector2 empty in new[] { new Vector2(0.5f, 0.5f), new Vector2(0.95f, 0.05f), new Vector2(0.05f, 0.05f), new Vector2(0.5f, 0.95f) })
+            foreach (Vector2 empty in new[] { new Vector2(0.5f, 0.5f), new Vector2(0.95f, 0.05f), new Vector2(0.05f, 0.4f), new Vector2(0.5f, 0.95f) })
             {
                 world.Mouse.MovePointer(new Vector2(Screen.width * empty.x, Screen.height * empty.y));
                 yield return null;
