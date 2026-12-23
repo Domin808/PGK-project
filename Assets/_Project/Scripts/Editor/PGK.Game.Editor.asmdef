@@ -3,6 +3,7 @@
     "rootNamespace": "PGK.EditorTools",
     "references": [
         "PGK.Game",
+        "PGK.Art.Editor",
         "Unity.AI.Navigation",
         "Unity.AI.Navigation.Editor"
     ],

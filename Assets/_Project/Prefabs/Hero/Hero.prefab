@@ -112,7 +112,7 @@ MonoBehaviour:
   selectionRing: {fileID: 3369814469836573477}
   animator: {fileID: 1937546724497581758}
   handSocket: {fileID: 6944513997901612878}
-  buildPropPrefab: {fileID: 0}
+  buildPropPrefab: {fileID: 966777391875542096, guid: eff170c003dc1da4da546397e85c8afd, type: 3}
   hitMoment: 0.6
   workBlendSeconds: 0.12
 --- !u!1001 &3882462408979362494
