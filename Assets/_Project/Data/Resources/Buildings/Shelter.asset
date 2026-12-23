@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: Schronienie
   description: "Odpoczynek w pobli\u017Cu przywraca zdrowie."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c60d40697f0d2ef4aad9975941dbf7e1, type: 3}
   sortOrder: 20
   levels:
   - displayName: "Sza\u0142as"
@@ -26,7 +26,7 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: b4d9fbbb5e531d447b1008d8e2539382, type: 2}
       amount: 6
     buildSeconds: 6
-    visualPrefab: {fileID: 0}
+    visualPrefab: {fileID: 6152736656416445226, guid: 7c23f6c48f21adf49a98126c7b46ce96, type: 3}
     healPerSecond: 1
     healRadius: 8
   - displayName: Drewniana chata
@@ -37,7 +37,7 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
       amount: 10
     buildSeconds: 12
-    visualPrefab: {fileID: 0}
+    visualPrefab: {fileID: 6532385659442094167, guid: f2bd4374ab512d8469aabb0a257f2202, type: 3}
     healPerSecond: 2
     healRadius: 8
   - displayName: Kamienny dom
@@ -48,8 +48,8 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
       amount: 35
     buildSeconds: 18
-    visualPrefab: {fileID: 0}
+    visualPrefab: {fileID: 6901943665109832169, guid: 657c11b51c7be324c8d790140ca8eb40, type: 3}
     healPerSecond: 4
     healRadius: 8
   footprint: {x: 4, y: 4}
-  sitePrefab: {fileID: 0}
+  sitePrefab: {fileID: 6638787579927432063, guid: cac057e7237e63e458d9c085f76a9d3e, type: 3}

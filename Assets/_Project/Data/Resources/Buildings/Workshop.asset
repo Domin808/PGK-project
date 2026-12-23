@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: Warsztat
   description: "Miejsce do wytwarzania narz\u0119dzi."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3902d614a242ae74785cbc908af3e5bb, type: 3}
   sortOrder: 10
   levels:
   - displayName: Podstawowy warsztat
@@ -24,7 +24,7 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
       amount: 10
     buildSeconds: 6
-    visualPrefab: {fileID: 0}
+    visualPrefab: {fileID: 2624052363293135966, guid: 76db561bc34ec6c4bad8658ed108037a, type: 3}
     healPerSecond: 0
     healRadius: 0
   - displayName: Ulepszony warsztat
@@ -35,8 +35,8 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
       amount: 15
     buildSeconds: 10
-    visualPrefab: {fileID: 0}
+    visualPrefab: {fileID: 4280725199099408685, guid: 528096dedbc79464bb10a121f72261ca, type: 3}
     healPerSecond: 0
     healRadius: 0
   footprint: {x: 4, y: 3}
-  sitePrefab: {fileID: 0}
+  sitePrefab: {fileID: 6638787579927432063, guid: cac057e7237e63e458d9c085f76a9d3e, type: 3}
