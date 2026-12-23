@@ -6,6 +6,9 @@ namespace PGK.UI
     /// <summary>What Esc can do, from the first thing to try to the last.</summary>
     public enum CancelStep
     {
+        /// <summary>Answer "no" to a question, e.g. about leaving the game.</summary>
+        Question,
+
         /// <summary>Go on with a paused game.</summary>
         Resume,
 

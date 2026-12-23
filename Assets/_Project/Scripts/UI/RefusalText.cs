@@ -70,7 +70,7 @@ namespace PGK.UI
         }
 
         // A data file without a name still has to be recognisable.
-        private static string NameOf(GameDefinition definition)
+        internal static string NameOf(GameDefinition definition)
         {
             if (definition == null)
                 return null;
@@ -78,6 +78,6 @@ namespace PGK.UI
             return string.IsNullOrEmpty(definition.DisplayName) ? definition.Id : definition.DisplayName;
         }
 
-        private static string StartLowercase(string name) => char.ToLowerInvariant(name[0]) + name.Substring(1);
+        internal static string StartLowercase(string name) => char.ToLowerInvariant(name[0]) + name.Substring(1);
     }
 }

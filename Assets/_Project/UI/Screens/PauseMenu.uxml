@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <ui:Style src="PauseMenu.uss" />
+    <ui:VisualElement name="pause-menu" class="pause-menu">
+        <pgk:GamePanel name="pause-panel" class="pause-menu__panel">
+            <ui:VisualElement name="actions" picking-mode="Ignore">
+                <pgk:GameButton name="resume" text="Wznów" primary="true" class="pause-menu__button" />
+                <pgk:GameButton name="restart" text="Zacznij od nowa" class="pause-menu__button" />
+                <pgk:GameButton name="quit" text="Wyjdź z gry" class="pause-menu__button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="question" picking-mode="Ignore">
+                <ui:VisualElement picking-mode="Ignore" class="pause-menu__warning">
+                    <pgk:KindIcon kind="Warning" />
+                    <ui:Label text="Gra się nie zapisuje. Stracisz osadę i cały ekwipunek." picking-mode="Ignore" class="pgk-text pause-menu__warning-text" />
+                </ui:VisualElement>
+                <pgk:GameButton name="back" text="Wróć" primary="true" class="pause-menu__button" />
+                <pgk:GameButton name="confirm" class="pause-menu__button" />
+            </ui:VisualElement>
+        </pgk:GamePanel>
+    </ui:VisualElement>
+</ui:UXML>

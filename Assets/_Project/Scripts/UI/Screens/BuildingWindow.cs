@@ -72,18 +72,18 @@ namespace PGK.UI
             foreach (RecipeDefinition recipe in recipes)
                 AddRecipe(recipe);
 
-            SetVisible(recipeSection, recipes.Count > 0);
+            recipeSection.SetVisible(recipes.Count > 0);
             ShowLevel();
             Refresh();
 
             scroll.scrollOffset = Vector2.zero;
-            SetVisible(window, true);
+            window.SetVisible(true);
         }
 
         private void Hide()
         {
             visit = null;
-            SetVisible(window, false);
+            window.SetVisible(false);
         }
 
         private bool TryHide()
@@ -115,7 +115,7 @@ namespace PGK.UI
             description.text = shownLevel != null ? shownLevel.Description : building.Definition.Description;
 
             BuildingLevel next = building.NextLevel;
-            SetVisible(highestLevel, next == null);
+            highestLevel.SetVisible(next == null);
             upgradePlace.Clear();
             upgradeCard = null;
             if (next == null)
@@ -191,11 +191,6 @@ namespace PGK.UI
             RecipeDefinition crafted = visit?.CraftedRecipe;
             if (crafted != null)
                 recipeCards[crafted].Progress = visit.CraftProgress(Time.time);
-        }
-
-        private static void SetVisible(VisualElement element, bool isVisible)
-        {
-            element.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 }

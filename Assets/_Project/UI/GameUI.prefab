@@ -17,6 +17,10 @@ GameObject:
   - component: {fileID: 4198586603255895527}
   - component: {fileID: 2541919242675018086}
   - component: {fileID: 8827296066985692826}
+  - component: {fileID: 6794957621601135182}
+  - component: {fileID: 6691008639434233796}
+  - component: {fileID: 879675036098182170}
+  - component: {fileID: 6471785927377447370}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -151,3 +155,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PGK.UI::PGK.UI.BuildingWindow
   layout: {fileID: 9197481963319205126, guid: 398a2ec9d2e5f854eb81163d9582df1b, type: 3}
+--- !u!114 &6794957621601135182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a6554aaaca76ee499680079ced97670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.ObjectivePanel
+  layout: {fileID: 9197481963319205126, guid: db3d903e37d460549ab7a7dbd9b879ff, type: 3}
+--- !u!114 &6691008639434233796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ecf8e6e0689b5b478b3530fa916cfad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.TargetHint
+--- !u!114 &879675036098182170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f384dcf2b27cef438b15b51d4c283a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.ControlHints
+  layout: {fileID: 9197481963319205126, guid: c231f7710d9c98240b01ba970aec083c, type: 3}
+  controls: {fileID: -944628639613478452, guid: f3cd33ac03553db46a433bbfb80783c7, type: 3}
+--- !u!114 &6471785927377447370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e846e6bd57248a4eb31f343452917d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.PauseMenu
+  layout: {fileID: 9197481963319205126, guid: c900937ccccb90c479a4ebb59233b3ce, type: 3}

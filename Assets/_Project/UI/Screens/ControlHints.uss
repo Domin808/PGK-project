@@ -1,0 +1,45 @@
+/* Keys and mouse buttons */
+
+.control-hints {
+    padding: var(--space-m) var(--space-l);
+}
+
+.control-hints__list {
+    margin-bottom: var(--space-xs);
+}
+
+.control-hints__line {
+    flex-direction: row;
+    align-items: center;
+}
+
+.control-hints__sign {
+    display: none;
+    width: 24px;
+    height: 24px;
+    margin-right: var(--space-s);
+}
+
+/* The first thing to do in the game */
+.control-hints__line--highlighted {
+    margin: 0 -12px var(--space-s) -12px;
+    padding: var(--space-s) 12px;
+    background-color: var(--color-raised);
+    border-width: var(--border);
+    border-color: var(--color-accent);
+    border-radius: var(--radius-small);
+    -unity-font-style: bold;
+    letter-spacing: var(--letter-spacing-bold);
+}
+
+.control-hints__line--highlighted > .control-hints__sign {
+    display: flex;
+}
+
+.control-hints--hidden .control-hints__list {
+    display: none;
+}
+
+.control-hints--hidden {
+    padding: var(--space-s) var(--space-m);
+}

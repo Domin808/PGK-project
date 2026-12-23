@@ -1,0 +1,28 @@
+/* Menu over the stopped game */
+
+/* Covers the whole screen: dims the game and catches all clicks */
+.pause-menu {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-scrim);
+}
+
+.pause-menu__panel {
+    width: 480px;
+}
+
+.pause-menu__button {
+    margin-top: var(--space-s);
+}
+
+.pause-menu__warning {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-s);
+}
+
+.pause-menu__warning-text {
+    flex-shrink: 1;
+    margin-left: var(--space-s);
+}

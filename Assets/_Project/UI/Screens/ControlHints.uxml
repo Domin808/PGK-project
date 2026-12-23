@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- The keys themselves are set in Settings/Controls.inputactions. Change the texts together with them. -->
+    <ui:Style src="ControlHints.uss" />
+    <pgk:GamePanel name="control-hints" class="control-hints">
+        <ui:VisualElement picking-mode="Ignore" class="control-hints__list">
+            <ui:VisualElement name="select-hero" picking-mode="Ignore" class="control-hints__line">
+                <pgk:KindIcon kind="Info" class="control-hints__sign" />
+                <ui:Label text="LPM bohater: zaznacz" picking-mode="Ignore" class="pgk-text pgk-text--small" />
+            </ui:VisualElement>
+            <ui:Label text="PPM: idź lub pracuj" picking-mode="Ignore" class="pgk-text pgk-text--small" />
+            <ui:Label text="WASD: kamera" picking-mode="Ignore" class="pgk-text pgk-text--small" />
+            <ui:Label text="Kółko: zoom" picking-mode="Ignore" class="pgk-text pgk-text--small" />
+            <ui:Label text="Spacja: do bohatera" picking-mode="Ignore" class="pgk-text pgk-text--small" />
+        </ui:VisualElement>
+        <ui:Label name="footer" picking-mode="Ignore" class="pgk-text pgk-text--small pgk-text--muted" />
+    </pgk:GamePanel>
+</ui:UXML>

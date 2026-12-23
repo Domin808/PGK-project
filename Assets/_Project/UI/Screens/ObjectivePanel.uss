@@ -1,0 +1,43 @@
+/* The current objective */
+
+.objective {
+    width: 460px;
+    transition-duration: 0.12s;
+    transition-property: scale;
+}
+
+.objective__goal {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.objective__goal-text {
+    flex-shrink: 1;
+}
+
+.objective__description {
+    margin-top: var(--space-xs);
+}
+
+.objective__progress {
+    margin-top: var(--space-s);
+}
+
+.objective__check {
+    display: none;
+    margin-right: var(--space-s);
+}
+
+/* ---------- Completed ---------- */
+
+.objective--done {
+    border-color: var(--color-success);
+}
+
+.objective--done .objective__check {
+    display: flex;
+}
+
+.objective.pgk-pulse {
+    scale: 1.05 1.05;
+}

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- ObjectivePanel.cs fills in the texts from the game data. -->
+    <ui:Style src="ObjectivePanel.uss" />
+    <pgk:GamePanel name="objective-panel" class="objective">
+        <ui:VisualElement picking-mode="Ignore" class="objective__goal">
+            <pgk:KindIcon kind="Success" class="objective__check" />
+            <ui:Label name="goal" picking-mode="Ignore" class="pgk-text pgk-text--strong objective__goal-text" />
+        </ui:VisualElement>
+        <ui:Label name="description" picking-mode="Ignore" class="pgk-text pgk-text--small pgk-text--muted objective__description" />
+        <pgk:ValueBar name="progress" class="objective__progress" />
+    </pgk:GamePanel>
+</ui:UXML>
