@@ -60,6 +60,8 @@ namespace PGK
         {
             agent = GetComponent<NavMeshAgent>();
             agent.speed = Settings.MoveSpeed;
+            // Switched off in the prefab: an agent that wakes up before the NavMesh of the scene is loaded reports an error.
+            agent.enabled = true;
             path = new NavMeshPath();
         }
 
