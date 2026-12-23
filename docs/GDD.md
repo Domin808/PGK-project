@@ -58,6 +58,7 @@ Po ostatnim celu gra trwa dalej, bez ekranu końca.
 - Zdrowie wraca po zjedzeniu ryby i w pobliżu gotowego schronienia (założenie).
 - W wersji 0.1 nic nie odbiera zdrowia. Zagrożenia (zimno, głód) to osobne funkcje w backlogu.
 - Prędkość marszu: 4,5 m/s.
+- Bohatera zasłoniętego drzewem, skałą lub budynkiem widać jako niebieską sylwetkę (założenie).
 
 ### Ekwipunek
 - Bez torby bohater niesie do 10 sztuk każdego surowca, z torbą do 50 (założenie).
@@ -82,7 +83,7 @@ W skrzyni leżą siekiera i **stara wędka**, które działają od razu. W warsz
 | Solidna siekiera | warsztat, poziom 2 | ścina drzewa, moc 2 |
 
 ### Zbieranie
-Czas jednej sztuki to czas z tabeli podzielony przez moc narzędzia. Po wyczerpaniu miejsca bohater sam przechodzi do najbliższego takiego samego w promieniu 12 m.
+Czas jednej sztuki to czas z tabeli podzielony przez moc narzędzia. Po wyczerpaniu miejsca bohater sam szuka takiego samego w promieniu 12 m i idzie do tego, do którego ma najkrótszą drogę pieszo. Gdy każda droga jest dłuższa niż 24 m, zostaje na miejscu (założenie).
 
 | Miejsce | Daje | Narzędzie | Sztuk | Czas sztuki | Odrasta po | Biom |
 |---|---|---|---|---|---|---|
@@ -94,7 +95,7 @@ Czas jednej sztuki to czas z tabeli podzielony przez moc narzędzia. Po wyczerpa
 | Łowisko | ryba | wędka | bez limitu | 6,0 s | – | brzeg w obu |
 
 ### Wytwarzanie
-Koszt znika dopiero po ukończeniu, więc przerwanie nic nie kosztuje.
+Koszt znika dopiero po ukończeniu, więc przerwanie nic nie kosztuje. Przerywa każdy nowy rozkaz, także ponowny PPM na tym samym budynku.
 
 | Przedmiot | Koszt | Gdzie | Czas |
 |---|---|---|---|
@@ -103,9 +104,9 @@ Koszt znika dopiero po ukończeniu, więc przerwanie nic nie kosztuje.
 | Solidna siekiera | 6 drewna, 8 kamienia | warsztat, poziom 2 | 6 s |
 
 ### Budowanie
-- Koszt znika w chwili postawienia placu budowy albo rozpoczęcia ulepszenia. Przerwana praca zachowuje postęp i można ją dokończyć.
+- Koszt znika w chwili postawienia placu budowy albo rozpoczęcia ulepszenia. Przerwana budowa zachowuje postęp z dokładnością do 1 s pracy i można ją dokończyć.
 - Budynek stoi na suchym, w miarę równym i wolnym miejscu. Gdy się nie da, gra mówi dlaczego.
-- Wyczerpane miejsca, np. pnie, nie przeszkadzają w budowie i znikają pod budynkiem na stałe (założenie).
+- Wyczerpane miejsca, np. pnie, nie przeszkadzają w budowie. Te pod budynkiem i do 1 m od jego ścian znikają na stałe, żeby nic w nie nie wrosło (założenie).
 - Każdy budynek można postawić więcej niż raz.
 
 | Budynek | Poziom | Koszt | Czas | Działanie |
@@ -162,9 +163,10 @@ Drobne decyzje przyjęte na start, oprócz tych oznaczonych wyżej.
 - Cel wydajności: 60 klatek na sekundę w 1920×1080.
 
 ## Do ustalenia
+- Kto bierze którą z trzech części z backlogu.
+- Termin oddania i wymagania uczelni wobec gry i repo.
+- Co ma się dziać, gdy zdrowie spadnie do zera? Potrzebne przed zadaniem T-012, bo zimno jako pierwsze odbiera zdrowie.
+- Skąd wziąć dźwięki i muzykę: z darmowych paczek na wolnej licencji czy z własnych nagrań? Potrzebne przed zadaniem T-019.
 - Czy obrona osady (wrogowie, wieże) ma się kiedyś pojawić?
 - Czy „Frostline Outpost” to ostateczny tytuł?
-- Co ma się dziać, gdy zdrowie spadnie do zera?
-- Termin oddania i wymagania uczelni wobec gry i repo.
-- Kto bierze którą z trzech części z backlogu.
-- Czy potrzebna jest wersja w przeglądarce.
+- Czy potrzebna jest wersja w przeglądarce?

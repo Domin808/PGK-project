@@ -16,9 +16,9 @@ Zadanie może mieć kilka obszarów, np. `kod, UI, testy`.
 
 Główną scenę `Assets/_Project/Scenes/Island.unity` zmienia teraz: nikt. Wpisz się tu, zanim zaczniesz ją zmieniać.
 
-## Teraz: wspólna podstawa (wersja 0.1)
+## Wspólna podstawa (wersja 0.1)
 
-Robi ją jedna osoba, żeby pozostałe miały na czym budować. Zasady i liczby są w `docs/GDD.md`.
+Gra jest gotowa i zbudowana. Zostało sprawdzić, czy projekt otwiera się na komputerach pozostałych osób (T-002). Zasady i liczby są w `docs/GDD.md`.
 
 ### T-001 Odpowiedzi na pytania z GDD
 Osoba: Domin808 | Obszar: projekt | Stan: gotowe | Zależy od: brak
@@ -98,9 +98,20 @@ Wszystko złożone w jednej scenie i zbudowane na Windows.
 - [x] Nowy surowiec, narzędzie, przepis i budynek z poziomami działają po dodaniu samych plików danych
 - [x] Wersja na Windows uruchamia się i działa bez edytora
 
+## Najpierw: krótka poprawka
+
+### T-021 Ikony poziomów i nazwa akcji w danych
+Osoba: – | Obszar: grafika, kod, UI, testy | Stan: do zrobienia | Zależy od: T-011
+Szałas i kamienny dom mają dziś ikonę drewnianej chaty, a słowo „otwórz” przy skrzyni jest wyjątkiem w kodzie interfejsu. Najlepiej zrobić to przed częściami A i B, bo one też rozbudowują dane budynków.
+- [ ] Na pasku budowania i w oknie budynku ikona przypomina ten poziom, którego dotyczy, dla wszystkich 5 poziomów
+- [ ] Ikonę poziomu ustawia się w pliku danych budynku, bez zmiany kodu
+- [ ] Skrzynia nadal ma podpowiedź „otwórz”, ale słowo pochodzi z danych obiektu, a kod interfejsu nie wspomina o skrzyni
+
 ## Następne: trzy części do podziału
 
-Propozycja po wersji 0.1. Każda część to trzy całe funkcje podobnej wielkości, z własnymi danymi, wyglądem, interfejsem i testami. Części można robić równolegle. Kto bierze którą, ustala zespół.
+Propozycja po wersji 0.1. Każda część to trzy całe funkcje podobnej wielkości, z własnymi danymi, wyglądem, interfejsem i testami. Części można robić równolegle, a zadania w części w podanej kolejności. Kto bierze którą, ustala zespół.
+
+T-013, T-015 i T-020 dodają coś do głównej sceny. Róbcie to po kolei, małymi zmianami. Nowe miejsca zbierania dostawia menu `PGK/Populate Island`.
 
 ### Część A: przetrwanie
 
@@ -110,20 +121,21 @@ Biom śnieżny staje się wyzwaniem, na które trzeba się przygotować.
 - [ ] W śniegu bohater marznie, a wychłodzony traci zdrowie
 - [ ] Ognisko i schronienie ogrzewają w swoim promieniu
 - [ ] Interfejs pokazuje poziom ciepła i ostrzega, zanim zacznie spadać zdrowie
+- [ ] Zerowe zdrowie kończy próbę według zasady ustalonej w GDD
 
 #### T-013 Głód i gotowanie
-Osoba: – | Obszar: kod, grafika, UI, testy | Stan: do zrobienia | Zależy od: T-011
+Osoba: – | Obszar: kod, grafika, UI, testy | Stan: do zrobienia | Zależy od: T-011, T-012
 Jedzenie jest stałą potrzebą, a nie tylko leczeniem.
 - [ ] Sytość spada z czasem, a przy zerze bohater traci zdrowie
 - [ ] Rybę da się upiec, a upieczona daje więcej niż surowa
 - [ ] Na wyspie jest drugie źródło jedzenia oprócz ryb
 
-#### T-014 Dzień, noc i porażka
+#### T-014 Dzień, noc i sen
 Osoba: – | Obszar: kod, grafika, UI, testy | Stan: do zrobienia | Zależy od: T-011
-Rytm dnia, sen w schronieniu i to, co się dzieje przy zerowym zdrowiu.
-- [ ] Światło zmienia się płynnie między dniem a nocą
+Rytm dnia i powód, żeby wracać na noc do schronienia.
+- [ ] Światło zmienia się płynnie między dniem a nocą, a bohatera i surowce widać także w nocy
 - [ ] Sen w schronieniu przenosi grę do rana
-- [ ] Zerowe zdrowie kończy próbę według zasady ustalonej w GDD
+- [ ] Interfejs pokazuje porę dnia
 
 ### Część B: rozwój osady
 
@@ -145,7 +157,7 @@ Miejsce na zapasy i kolejne budynki z poziomami.
 Osoba: – | Obszar: kod, grafika, UI, testy | Stan: do zrobienia | Zależy od: T-011
 Wygoda, bez której większa osada zaczyna męczyć.
 - [ ] Budynek da się obrócić przed postawieniem
-- [ ] Budynek da się rozebrać, a gracz odzyskuje część surowców
+- [ ] Budynek da się rozebrać: przestaje działać, a gracz odzyskuje część surowców
 - [ ] Wytwarzanie ma kolejkę, którą można skrócić lub anulować
 
 ### Część C: świat i całość gry
@@ -155,6 +167,7 @@ Osoba: – | Obszar: kod, grafika, UI, testy | Stan: do zrobienia | Zależy od: 
 Grę można przerwać i wrócić do niej później.
 - [ ] Zapis obejmuje bohatera, ekwipunek, budynki, zebrane miejsca i cele
 - [ ] Po wczytaniu stan jest taki sam jak przed zapisem
+- [ ] Funkcje z pozostałych części dopisują swój stan do zapisu we własnych plikach, bez zmiany wspólnego kodu zapisu
 - [ ] Menu ma nową grę, kontynuację, ustawienia i wyjście
 
 #### T-019 Dźwięk i muzyka
