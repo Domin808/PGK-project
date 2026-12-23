@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a7a720e741ac74aaec0aa2b80c24d5, type: 3}
+  m_Name: RockDeposit
+  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNodeDefinition
+  id: 
+  displayName: "Ska\u0142a"
+  description: "Du\u017Co kamienia, ale trzeba go od\u0142upa\u0107."
+  icon: {fileID: 0}
+  sortOrder: 40
+  item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
+  requiredTool: {fileID: 11400000, guid: 1fce481272c654944b2cf9675a853e58, type: 2}
+  activity: 3
+  totalAmount: 15
+  amountPerCycle: 1
+  secondsPerCycle: 1.5
+  respawnSeconds: 300
+  interactionRange: 1.6
+  blocksPath: 1
+  fallsWhenDepleted: 0
+  visualPrefabs: []
+  depletedPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 0}
+  zone: 0
+  springCount: 8
+  snowCount: 25

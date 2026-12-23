@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c9a878e700264478727ee013a9fc45, type: 3}
+  m_Name: PickaxeRecipe
+  m_EditorClassIdentifier: PGK.Game::PGK.RecipeDefinition
+  id: 
+  displayName: Kilof
+  description: "Rozbija ska\u0142y."
+  icon: {fileID: 0}
+  sortOrder: 10
+  result:
+    item: {fileID: 11400000, guid: 53f5e089de6a53a498758cd078f6b5b4, type: 2}
+    amount: 1
+  cost:
+  - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
+    amount: 5
+  - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
+    amount: 5
+  station: {fileID: 11400000, guid: 736aac87dede5ce418349970ca8d7d6c, type: 2}
+  stationLevel: 1
+  craftSeconds: 4
