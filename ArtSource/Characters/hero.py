@@ -1,10 +1,10 @@
-"""Builds the settler: mesh, painted textures, skeleton and FBX.
+"""Builds the settler: mesh, painted textures, skeleton, animations and FBX.
 
 Run from the repository root (Blender 5.3 or newer, no window needed):
 
     blender -b --factory-startup -P ArtSource/Characters/hero.py -- --out <folder> [--previews <folder>]
 
-It writes Hero.fbx, Hero_BaseColor.png, Hero_Normal.png and Hero_Mask.png (R metallic, G occlusion,
+It writes Hero.fbx (model and seven clips from hero_animations.py), Hero_BaseColor.png, Hero_Normal.png and Hero_Mask.png (R metallic, G occlusion,
 A smoothness). Everything is generated, so a change here and a second run is the whole workflow.
 
 Units are metres, the character faces -Y in Blender and +Z in Unity. Its left side is +X and _L.
@@ -13,12 +13,14 @@ import os
 import sys
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 
 import bpy
 import numpy as np
 from mathutils import Vector
 
+import hero_animations
 from lib import export, geometry as geo, scene, textures as tex
 from lib.geometry import Part, curve, loft, mirrored, path, ribbon, round_ends, smoothstep, tube, unit
 
@@ -88,7 +90,7 @@ def torso_weights(p):
     x, z = p[:, 0], p[:, 2]
     spine = smoothstep(0.46, 0.58, z)
     chest = smoothstep(0.58, 0.72, z)
-    legs = smoothstep(0.42, 0.28, z) * 0.45
+    legs = smoothstep(0.42, 0.28, z) * 0.16      # more would pull the fur of the hem into the coat
     left = smoothstep(-0.12, 0.12, x)
     return {"Hips": (1 - spine) * (1 - legs), "UpperLeg_L": (1 - spine) * legs * left,
             "UpperLeg_R": (1 - spine) * legs * (1 - left), "Spine": spine * (1 - chest), "Chest": chest}
@@ -108,6 +110,13 @@ sleeve_weights = chain_weights("UpperArm_L", "LowerArm_L", ELBOW, WRIST - SHOULD
 glove_weights = chain_weights("Hand_L", "Fingers_L", KNUCKLES, FINGERTIPS - WRIST, 0.035)
 trouser_weights = chain_weights("UpperLeg_L", "LowerLeg_L", KNEE, (0, 0, -1), 0.03)
 boot_weights = chain_weights("LowerLeg_L", "Foot_L", ANKLE + [0, 0, 0.02], (0, 0, -1), 0.03)
+neck_weights = chain_weights("Chest", "Head", np.array([0, 0, 0.905]), (0, 0, 1), 0.045)
+
+
+def cross_strap_weights(p):
+    """The strap lies on the coat, and its end hangs with the satchel."""
+    hang = smoothstep(0.535, 0.485, p[:, 2])
+    return {**{bone: w * (1 - hang) for bone, w in torso_weights(p).items()}, "Satchel": hang}
 
 # --- body surfaces that other pieces lie on ---------------------------------------------------------
 
@@ -321,6 +330,11 @@ def build_coat():
     rows = [np.broadcast_to((0, -0.02, 0.335), (32, 3)), torso_point(angles, 0.320)[0] * [0.86, 0.86, 1]]
     rows += [torso_point(angles, z)[0] for z in (0.320, 0.385, 0.462, 0.545, 0.610, 0.675, 0.740, 0.800, 0.875)]
     parts.append(Part("coat", rows, weights=torso_weights))
+    # rolled shirt collar: closes the view under the chin when the head tilts back
+    turn = np.arange(12) / 12 * geo.TAU
+    ring = np.stack([np.sin(turn), -np.cos(turn)], axis=1)
+    rows = [np.column_stack([ring * r + (0, 0.005), np.full(12, z)]) for r, z in ((0.108, 0.850), (0.116, 0.900), (0.108, 0.965))]
+    parts.append(Part("neck", rows, weights=neck_weights))
 
     # one strip of fur: down the left front edge, all around the hem and up the right front edge
     corner = [(0.036, 0.466), (0.037, 0.428), (0.041, 0.390), (0.053, 0.359), (0.084, 0.341)]
@@ -448,10 +462,10 @@ def build_belt():
     line = np.stack([0.050 * square(c), np.full(17, middle[1]) + 0.004 * np.abs(square(c)), BELT + 0.044 * square(s)], axis=1)
     frame = tube(line, (0, -1, 0), 0.0110, 0.0110, 5, start=np.pi / 10)
     frame[-1] = frame[0]
-    parts.append(Part("buckle", frame, weights=torso_weights))
+    parts.append(Part("buckle", frame, weights="Hips"))      # metal stays rigid
     pin = np.stack([np.array([-0.052, -0.048, -0.01, 0.014]), np.full(4, middle[1] - 0.010), np.full(4, BELT)], axis=1)
     parts.append(Part("buckle_pin", tube(pin, (0, -1, 0), [0, 0.0085, 0.0065, 0], [0, 0.0085, 0.0065, 0], 5),
-                      texture="buckle", weights=torso_weights))
+                      texture="buckle", weights="Hips"))
 
     angle = np.radians([8, 16, 25, 33, 39, 41])
     line, normal = torso_point(angle, BELT + np.array([0, -0.001, -0.006, -0.014, -0.022, -0.025]), [0.020, 0.022, 0.021, 0.020, 0.018, 0.017])
@@ -465,7 +479,7 @@ def build_belt():
 
 # --- satchel, pack and bedroll: hidden until the hero finds them ---------------------------------------
 
-def strap(name, points, half_width, count, lift, tail=()):
+def strap(name, points, half_width, count, lift, tail=(), weights=torso_weights):
     """Leather strap on the coat through points (angle in degrees, height).
 
     tail: further points in space, given as (position, direction out), where the strap leaves the coat.
@@ -478,7 +492,7 @@ def strap(name, points, half_width, count, lift, tail=()):
     line, normal = torso_point(angle, z, lift)
     for position, direction in tail:
         line, normal = np.vstack([line, position]), np.vstack([normal, unit(direction)])
-    return Part(name, ribbon(line, normal, half_width, 0.010), closed=False, texture="strap", weights=torso_weights)
+    return Part(name, ribbon(line, normal, half_width, 0.010), closed=False, texture="strap", weights=weights)
 
 
 def build_worn():
@@ -486,10 +500,12 @@ def build_worn():
     lift = 0.008 + 0.016 * smoothstep(0.60, 0.56, np.linspace(0.835, 0.530, 13))
     parts.append(strap("strap_cross", [(-62, 0.806), (-46, 0.775), (-26, 0.728), (-3, 0.672), (22, 0.614), (44, 0.566),
                                        (60, 0.530)], 0.025, 13, lift,
-                       tail=[((0.270, -0.114, 0.484), (0.55, -0.80, 0.25)), ((0.288, -0.119, 0.448), (0.30, -0.95, 0.1))]))
+                       tail=[((0.268, -0.104, 0.500), (0.65, -0.60, 0.45)), ((0.292, -0.070, 0.466), (0.95, -0.15, 0.3)),
+                             ((0.298, -0.058, 0.425), (1, 0, 0.1))], weights=cross_strap_weights))
     parts.append(strap("strap_cross_back", [(-62, 0.806), (-100, 0.808), (-140, 0.775), (-190, 0.690), (-228, 0.600),
                                             (-244, 0.550)], 0.025, 9, 0.012,
-                       tail=[((0.262, 0.152, 0.492), (0.5, 0.8, 0.25)), ((0.300, 0.176, 0.450), (0.1, 0.99, 0.1))]))
+                       tail=[((0.268, 0.150, 0.504), (0.60, 0.65, 0.45)), ((0.296, 0.124, 0.466), (0.95, 0.15, 0.3)),
+                             ((0.302, 0.112, 0.425), (1, 0, 0.1))], weights=cross_strap_weights))
     side = strap("strap_pack_L", [(55, 0.806), (52, 0.765), (53, 0.700), (62, 0.638), (84, 0.596), (112, 0.588), (140, 0.600), (170, 0.625)],
                  0.027, 14, 0.005)
     parts += [side, mirrored(side)]
@@ -751,7 +767,7 @@ SURFACES = {
     "hat_crown": ((1200, 420), paint_crown), "hat_brim": ((1200, 230), paint_brim), "pompom": ((420, 230), paint_pompom),
     "coat": ((848, 420), paint_coat), "head": ((512, 420), paint_skin), "ear_L": ((96, 96), paint_ear),
     "eye_L": ((96, 64), paint_eye), "brow_L": ((96, 64), paint_hair),
-    "mouth": ((32, 64), plain("#7E3F28", 0.2)), "hair": ((420, 230), paint_hair), "hair_lock": ((128, 128), paint_hair),
+    "mouth": ((32, 64), plain("#7E3F28", 0.2)), "neck": ((128, 48), plain("shirt", 0.1)), "hair": ((420, 230), paint_hair), "hair_lock": ((128, 128), paint_hair),
     "fur_hem": ((180, 1010), fur_paint), "fur_collar": ((230, 600), fur_paint), "fur_front": ((96, 180), fur_paint),
     "fur_cuff_L": ((200, 420), fur_paint), "fur_boot_L": ((180, 360), fur_paint),
     "sleeve_L": ((420, 280), paint_sleeve), "glove_L": ((300, 180), leather("glove", "#4A281C", 0.24)),
@@ -775,6 +791,10 @@ def paint_textures(parts, objects, folder, size):
     for name in ("eye_L", "brow_L", "mouth"):    # these melt into the face, a dark rim would outline them
         x, y, w, h = placed[name]
         occlusion[y:y + h, x:x + w] = 1
+    # these are dark only as long as the arms hang still, so their contact shadows stay light
+    for name in ("coat", "sleeve_L", "glove_L", "belt", "strap", "satchel", "satchel_flap"):
+        x, y, w, h = placed[name]
+        occlusion[y:y + h, x:x + w] = 1 - (1 - occlusion[y:y + h, x:x + w]) * 0.55
     # contact shadows are warm brown instead of grey, like on the character card
     shadow = np.array([0.50, 0.36, 0.33], dtype=np.float32)
     depth = np.clip((1 - occlusion) * 1.05, 0, 0.9)[..., None]
@@ -814,15 +834,17 @@ def main():
     options = export.arguments(__doc__, texture_size=(2048, "size of the square textures in pixels"))
     scene.reset()
     rig, body, worn, _ = build(options.out, options.texture_size)
+    made = hero_animations.add_to(rig)
     target = os.path.join(options.out, "Hero.fbx")
-    export.fbx(target, [rig, body, worn])
+    export.fbx(target, [rig, body, worn], animations=True)
     print("triangles: %s %d, %s %d" % (BODY, geo.triangle_count(body), WORN, geo.triangle_count(worn)))
     print("wrote", target)
     if options.previews:
+        import hero_animation_previews
         import hero_previews
+        hero_animation_previews.render_all(rig, body, worn, made, options.previews)
         hero_previews.render_all(rig, body, worn, options.previews)
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     main()
