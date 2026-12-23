@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 2438611989905950902}
   - component: {fileID: 9073789853087748644}
   - component: {fileID: 4870735051747142788}
+  - component: {fileID: 4485078604136453117}
+  - component: {fileID: 674563621321110525}
+  - component: {fileID: 7842652902549526751}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -68,3 +71,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 013c3a7fb07264743a33043418d53553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PGK.UI::PGK.UI.GameUI
+--- !u!114 &4485078604136453117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 466138f6442d9414787ba964acfebbfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.StatusPanel
+  layout: {fileID: 9197481963319205126, guid: 4078757dc50e49e4196eac4268ccc47f, type: 3}
+--- !u!114 &674563621321110525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a2c6318dfcbe774d82270f8414d7c8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.HeroHealthBar
+  height: 2.1
+--- !u!114 &7842652902549526751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f64e6a11df2fbf4bb8f3753b5e26670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.GameMessages

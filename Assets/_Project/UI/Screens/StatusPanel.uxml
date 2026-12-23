@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- The tiles are added by StatusPanel.cs from the game data. -->
+    <ui:Style src="StatusPanel.uss" />
+    <pgk:GamePanel name="status-panel" class="status">
+        <pgk:ValueBar name="health" title="Zdrowie" kind="Health" value="0" max-value="100" />
+        <ui:VisualElement name="resources" picking-mode="Ignore" class="status__tiles" />
+        <ui:VisualElement name="tools" picking-mode="Ignore" class="status__tiles" />
+    </pgk:GamePanel>
+</ui:UXML>

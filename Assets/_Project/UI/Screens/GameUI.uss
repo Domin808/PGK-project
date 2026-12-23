@@ -8,6 +8,23 @@
     bottom: 0;
 }
 
+.game-ui__world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+/* The code moves it by the position of the hero's head, so the middle of its lower edge has to be at 0, 0 */
+.game-ui__over-hero {
+    position: absolute;
+    left: -48px;
+    top: -18px;
+    width: 96px;
+}
+
 .game-ui__columns {
     flex-grow: 1;
     flex-direction: row;

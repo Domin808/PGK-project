@@ -12,6 +12,7 @@ namespace PGK.UI
     {
         private const string EmptyClass = "pgk-tile--empty";
         private const string NoneClass = "pgk-tile--none";
+        private const string FullClass = "pgk-tile--full";
         private const string CountedClass = "pgk-tile--counted";
         private const string ActiveClass = "pgk-tile--active";
         private const string ClickableClass = "pgk-tile--clickable";
@@ -124,6 +125,7 @@ namespace PGK.UI
 
             EnableInClassList(EmptyClass, isEmpty);
             EnableInClassList(NoneClass, !isEmpty && count <= 0);
+            EnableInClassList(FullClass, !isEmpty && limit > 0 && count >= limit);
             EnableInClassList(CountedClass, isCounted);
             countLabel.text = limit > 0 ? $"{count}/{limit}" : count.ToString();
         }
