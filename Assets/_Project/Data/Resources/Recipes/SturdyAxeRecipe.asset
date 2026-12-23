@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c9a878e700264478727ee013a9fc45, type: 3}
+  m_Name: SturdyAxeRecipe
+  m_EditorClassIdentifier: PGK.Game::PGK.RecipeDefinition
+  id: 
+  displayName: Solidna siekiera
+  description: "\u015Acina drzewa znacznie szybciej ni\u017C zwyk\u0142a siekiera."
+  icon: {fileID: 0}
+  sortOrder: 30
+  result:
+    item: {fileID: 11400000, guid: b2b525ec3435f9b4c92741d21e598512, type: 2}
+    amount: 1
+  cost:
+  - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
+    amount: 8
+  station: {fileID: 11400000, guid: 736aac87dede5ce418349970ca8d7d6c, type: 2}
+  stationLevel: 2
+  craftSeconds: 6
