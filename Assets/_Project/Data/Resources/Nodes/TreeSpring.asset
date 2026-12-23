@@ -27,9 +27,11 @@ MonoBehaviour:
   interactionRange: 1.6
   blocksPath: 1
   fallsWhenDepleted: 1
-  visualPrefabs: []
-  depletedPrefab: {fileID: 0}
-  hitEffectPrefab: {fileID: 0}
+  visualPrefabs:
+  - {fileID: 6447000909850780478, guid: ef836c12b75db9b478ff6764bc1277d6, type: 3}
+  - {fileID: 8129312034896358667, guid: d15658f5aa0db0742b3d3661dddfbcd8, type: 3}
+  depletedPrefab: {fileID: 1497275142560556405, guid: ba858093ce9b2dc48b229dc10217f026, type: 3}
+  hitEffectPrefab: {fileID: 7792313919417951439, guid: 9e5a8e45535ba024486d7d673b7f2a46, type: 3}
   zone: 0
   springCount: 90
   snowCount: 0

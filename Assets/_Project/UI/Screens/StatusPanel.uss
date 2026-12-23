@@ -1,0 +1,15 @@
+/* Health, resources and tools of the hero */
+
+/* Four tiles in a row fill the panel exactly from edge to edge */
+.status {
+    width: 478px;
+}
+
+/* Wider than its four tiles need: rounding to whole pixels must not push the fourth one to a new row */
+.status__tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: var(--space-m);
+    margin-right: -16px;
+    margin-bottom: -8px;
+}

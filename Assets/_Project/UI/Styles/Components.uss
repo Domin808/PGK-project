@@ -354,7 +354,7 @@
     background-image: url("../Textures/Overlay.png");
     -unity-background-image-tint-color: var(--color-none);
     transition-duration: 0.08s;
-    transition-property: -unity-background-image-tint-color, border-color;
+    transition-property: -unity-background-image-tint-color, border-color, scale;
 }
 
 .pgk-tile__icon {
@@ -392,6 +392,11 @@
 
 .pgk-tile--none > .pgk-tile__count {
     color: var(--color-text-muted);
+}
+
+/* No more fits, which also explains why the hero stops gathering */
+.pgk-tile--full > .pgk-tile__count {
+    color: var(--color-warning);
 }
 
 /* No item at all: a hollow place */
@@ -524,7 +529,7 @@
     border-color: var(--color-border);
     border-radius: 28px;
     transition-duration: 0.18s;
-    transition-property: opacity, translate;
+    transition-property: opacity, translate, scale;
 }
 
 .pgk-message__icon {
@@ -555,6 +560,16 @@
 .pgk-message--hidden {
     opacity: 0;
     translate: 0 -16px;
+}
+
+/* ---------- Something has just changed ---------- */
+
+.pgk-tile.pgk-pulse {
+    scale: 1.1 1.1;
+}
+
+.pgk-message.pgk-pulse {
+    scale: 1.06 1.06;
 }
 
 /* ---------- Hint at the pointer ---------- */

@@ -60,6 +60,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43712f73e29b9db429fc93e90f32ce88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PGK.Game::PGK.HeroInput
+  session: {fileID: 6036023276118389707}
+  controls: {fileID: -944628639613478452, guid: f3cd33ac03553db46a433bbfb80783c7, type: 3}
+  orderMarkerPrefab: {fileID: 3674152245161462821, guid: 5a4fb59435736904da27aa5fef878410, type: 3}
+  heroLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 80
 --- !u!114 &98983359431039964
 MonoBehaviour:
   m_ObjectHideFlags: 0
