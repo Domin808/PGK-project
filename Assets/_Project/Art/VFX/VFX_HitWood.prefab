@@ -97,8 +97,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 4.8
-      minScalar: 2.6
+      scalar: 5.6
+      minScalar: 3.2
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -179,8 +179,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 0.42
-      minScalar: 0.24
+      scalar: 0.54
+      minScalar: 0.32
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -440,7 +440,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 3
         minMaxState: 0
-        scalar: 10
+        scalar: 11
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -2322,8 +2322,8 @@ ParticleSystemRenderer:
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304y
   m_Mesh: {fileID: 2984212622636861883, guid: 0a31b6a8d36292e43be84879c6b0048e, type: 3}
-  m_Mesh1: {fileID: 2984212622636861883, guid: 0a31b6a8d36292e43be84879c6b0048e, type: 3}
-  m_Mesh2: {fileID: -280818263603627848, guid: 81c5e07f085b4cb4982b371704df14c1, type: 3}
+  m_Mesh1: {fileID: -280818263603627848, guid: 81c5e07f085b4cb4982b371704df14c1, type: 3}
+  m_Mesh2: {fileID: 2984212622636861883, guid: 0a31b6a8d36292e43be84879c6b0048e, type: 3}
   m_Mesh3: {fileID: 0}
   m_MeshWeighting: 1
   m_MeshWeighting1: 1
