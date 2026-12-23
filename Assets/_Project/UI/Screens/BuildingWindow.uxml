@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- BuildingWindow.cs fills in the texts and adds the cards from the game data. -->
+    <ui:Style src="BuildingWindow.uss" />
+    <pgk:GamePanel name="building-window" closable="true">
+        <ui:Label name="description" picking-mode="Ignore" class="pgk-text pgk-text--small pgk-text--muted building-window__description" />
+        <pgk:GameScrollView name="scroll">
+            <ui:Label text="Ulepszenie" picking-mode="Ignore" class="pgk-text pgk-text--strong building-window__caption" />
+            <ui:VisualElement name="upgrade-place" picking-mode="Ignore" />
+            <ui:VisualElement name="highest-level" picking-mode="Ignore" class="pgk-card building-window__highest-level">
+                <pgk:KindIcon kind="Success" />
+                <ui:Label text="Najwyższy poziom" picking-mode="Ignore" class="pgk-text building-window__highest-level-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="recipe-section" picking-mode="Ignore">
+                <ui:Label text="Wytwarzanie" picking-mode="Ignore" class="pgk-text pgk-text--strong building-window__caption" />
+                <ui:VisualElement name="recipe-place" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </pgk:GameScrollView>
+    </pgk:GamePanel>
+</ui:UXML>

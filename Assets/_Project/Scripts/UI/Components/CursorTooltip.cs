@@ -6,6 +6,7 @@ namespace PGK.UI
     /// <summary>
     /// Hint next to the pointer: a title, a description and, with a ✗ mark, the reason why something is not possible.
     /// Lines without text are hidden. Never catches clicks and never leaves the screen.
+    /// There is one for the whole game, so everyone who shows it says who he is and hides only his own hint.
     /// </summary>
     [UxmlElement]
     public partial class CursorTooltip : VisualElement
@@ -20,7 +21,7 @@ namespace PGK.UI
         private readonly Label problemLabel;
 
         private Vector2 pointer;
-        private bool followsPointer;
+        private object owner;
 
         public CursorTooltip()
         {
@@ -87,16 +88,26 @@ namespace PGK.UI
         /// <summary>
         /// Shows the hint next to the pointer. The position is in panel units, see <see cref="GameUI.ToPanelPosition"/>.
         /// </summary>
-        public void ShowAt(Vector2 panelPosition)
+        public void Show(object newOwner, Vector2 panelPosition, string title, string body, string problem = null)
         {
+            owner = newOwner;
             pointer = panelPosition;
-            followsPointer = true;
+            Title = title;
+            Body = body;
+            Problem = problem;
             Hidden = false;
             Place();
         }
 
-        public void Hide()
+        public bool IsShownBy(object candidate) => owner == candidate;
+
+        /// <summary>Does nothing when someone else is using the hint by now.</summary>
+        public void Hide(object formerOwner)
         {
+            if (!IsShownBy(formerOwner))
+                return;
+
+            owner = null;
             Hidden = true;
         }
 
@@ -108,7 +119,7 @@ namespace PGK.UI
 
         private void Place()
         {
-            if (!followsPointer || Hidden || parent == null)
+            if (owner == null || parent == null)
                 return;
 
             Rect area = parent.layout;

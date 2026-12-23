@@ -26,12 +26,7 @@ namespace PGK.UI
             "pgk-message--info", "pgk-message--success", "pgk-message--warning", "pgk-message--error"
         };
 
-        private static readonly string[] IconClasses =
-        {
-            "pgk-icon--info", "pgk-icon--check", "pgk-icon--warning", "pgk-icon--cross"
-        };
-
-        private readonly VisualElement sign;
+        private readonly KindIcon sign;
         private readonly ItemIcon itemIcon;
         private readonly Label label;
         private MessageKind kind;
@@ -41,8 +36,7 @@ namespace PGK.UI
             AddToClassList("pgk-message");
             pickingMode = PickingMode.Ignore;
 
-            sign = new VisualElement { pickingMode = PickingMode.Ignore };
-            sign.AddToClassList("pgk-icon");
+            sign = new KindIcon();
             sign.AddToClassList("pgk-message__icon");
             Add(sign);
 
@@ -79,11 +73,9 @@ namespace PGK.UI
             set
             {
                 kind = value;
+                sign.Kind = value;
                 for (int i = 0; i < KindClasses.Length; i++)
-                {
                     EnableInClassList(KindClasses[i], i == (int)kind);
-                    sign.EnableInClassList(IconClasses[i], i == (int)kind);
-                }
             }
         }
 

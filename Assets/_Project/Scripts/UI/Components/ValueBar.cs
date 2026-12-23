@@ -18,6 +18,9 @@ namespace PGK.UI
         private const string HealthClass = "pgk-bar--health";
         private const string CompactClass = "pgk-bar--compact";
 
+        // 0.53 * 100 is a hair below 53, and rounding down would show 52.
+        private const float RoundingError = 0.001f;
+
         private readonly Label titleLabel;
         private readonly Label numberLabel;
         private readonly VisualElement fill;
@@ -120,10 +123,10 @@ namespace PGK.UI
             float share = maxValue > 0f ? Mathf.Clamp01(value / maxValue) : 0f;
             fill.style.width = Length.Percent(share * 100f);
 
-            // Rounded up, so that a sliver of health never reads as zero.
+            // Percents are rounded down, so 100% means done. Other values are rounded up, so a sliver of health never reads as zero.
             numberLabel.text = showPercent
-                ? $"{Mathf.FloorToInt(share * 100f)}%"
-                : $"{Mathf.CeilToInt(value)}/{Mathf.CeilToInt(maxValue)}";
+                ? $"{Mathf.FloorToInt(share * 100f + RoundingError)}%"
+                : $"{Mathf.CeilToInt(Mathf.Max(0f, value))}/{Mathf.CeilToInt(maxValue)}";
         }
     }
 }

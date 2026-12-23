@@ -10,13 +10,25 @@ namespace PGK.UI
         private readonly CursorTooltip tooltip;
         private readonly string title;
         private readonly string body;
-        private bool isShown;
+        private string problem;
 
         public HoverTooltip(CursorTooltip tooltip, string title, string body)
         {
             this.tooltip = tooltip;
             this.title = title;
             this.body = body;
+        }
+
+        /// <summary>Why the element cannot be used now, or null.</summary>
+        public string Problem
+        {
+            get => problem;
+            set
+            {
+                problem = value;
+                if (tooltip.IsShownBy(this))
+                    tooltip.Problem = value;
+            }
         }
 
         protected override void RegisterCallbacksOnTarget()
@@ -34,27 +46,13 @@ namespace PGK.UI
             Hide();
         }
 
-        private void Show(PointerMoveEvent moveEvent)
-        {
-            isShown = true;
-            tooltip.Title = title;
-            tooltip.Body = body;
-            tooltip.Problem = null;
-            tooltip.ShowAt(moveEvent.position);
-        }
+        private void Show(PointerMoveEvent moveEvent) => tooltip.Show(this, moveEvent.position, title, body, problem);
 
         private void HideOnLeave(PointerLeaveEvent leaveEvent) => Hide();
 
         // An element removed from under the pointer gets no leave event.
         private void HideOnDetach(DetachFromPanelEvent detachEvent) => Hide();
 
-        // Another element may be using the hint by now.
-        private void Hide()
-        {
-            if (isShown)
-                tooltip.Hide();
-
-            isShown = false;
-        }
+        private void Hide() => tooltip.Hide(this);
     }
 }

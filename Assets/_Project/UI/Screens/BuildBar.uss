@@ -1,0 +1,84 @@
+/* Buttons with the buildings to place */
+
+/* Equal width, so the buttons stand in even columns also when they need another row */
+.build-button {
+    justify-content: flex-start;
+    min-width: 340px;
+    min-height: 96px;
+    margin: var(--space-s) var(--space-s) 0 var(--space-s);
+    padding-left: var(--space-m);
+    padding-right: var(--space-m);
+}
+
+.build-button__icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+}
+
+.build-button__title {
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-small);
+    -unity-text-align: middle-left;
+}
+
+.build-button__cost {
+    flex-direction: row;
+}
+
+.build-button__cost > .pgk-cost {
+    min-height: 36px;
+    margin-right: 12px;
+}
+
+.build-button__cost .pgk-cost__icon {
+    width: 28px;
+    height: 28px;
+    margin-right: var(--space-xs);
+}
+
+.build-button__cost .pgk-cost__amount {
+    margin-right: var(--space-xs);
+    font-size: var(--text-small);
+}
+
+.build-button__cost .pgk-cost__mark {
+    width: 20px;
+    height: 20px;
+}
+
+/* Something is missing. The button still works, so only its picture and name fade */
+.build-button--missing {
+    background-color: var(--color-panel);
+}
+
+.build-button--missing > .build-button__icon {
+    opacity: 0.45;
+}
+
+.build-button--missing .build-button__title {
+    color: var(--color-text-muted);
+}
+
+/* The building being placed has a tab at the lower edge, like the tool in use */
+.build-button__marker {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 64px;
+    height: 8px;
+    margin-left: -32px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    background-color: var(--color-accent);
+}
+
+.build-button--active {
+    border-color: var(--color-accent);
+}
+
+.build-button--active > .build-button__marker {
+    display: flex;
+}

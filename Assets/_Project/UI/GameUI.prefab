@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 4485078604136453117}
   - component: {fileID: 674563621321110525}
   - component: {fileID: 7842652902549526751}
+  - component: {fileID: 4198586603255895527}
+  - component: {fileID: 2541919242675018086}
+  - component: {fileID: 8827296066985692826}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -71,6 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 013c3a7fb07264743a33043418d53553, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PGK.UI::PGK.UI.GameUI
+  controls: {fileID: -944628639613478452, guid: f3cd33ac03553db46a433bbfb80783c7, type: 3}
 --- !u!114 &4485078604136453117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,3 +113,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f64e6a11df2fbf4bb8f3753b5e26670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PGK.UI::PGK.UI.GameMessages
+--- !u!114 &4198586603255895527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d41816b3a70cd342bad164cb14c08ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.BuildBar
+  styles: {fileID: 7433441132597879392, guid: d61e07940f71d7a4db04bcda977c3427, type: 3}
+--- !u!114 &2541919242675018086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f6c3beb7fd2fc148837f88c8553c102, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.PlacementHint
+--- !u!114 &8827296066985692826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7896354661666973204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4590d607ddf32d439c725db0a4b8121, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.UI::PGK.UI.BuildingWindow
+  layout: {fileID: 9197481963319205126, guid: 398a2ec9d2e5f854eb81163d9582df1b, type: 3}

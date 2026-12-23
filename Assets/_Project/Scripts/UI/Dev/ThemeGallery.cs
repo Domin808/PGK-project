@@ -51,8 +51,7 @@ namespace PGK.UI
             gameUI.WindowArea.Q<GamePanel>().CloseClicked += () => ShowElements(true);
 
             var fish = gameUI.StatusArea.Q<ItemTile>("sample-fish");
-            fish.RegisterCallback<PointerMoveEvent>(e => ShowFishHint(e.position));
-            fish.RegisterCallback<PointerLeaveEvent>(_ => gameUI.Tooltip.Hide());
+            fish.AddManipulator(new HoverTooltip(gameUI.Tooltip, "Ryba", "Zjedz: +15 zdrowia"));
             fish.Clicked += ShowMeal;
         }
 
@@ -61,13 +60,6 @@ namespace PGK.UI
             var message = new MessageBubble(MessageKind.Success, "+15 zdrowia");
             message.ShowIn(gameUI.MessageArea);
             message.schedule.Execute(message.Dismiss).StartingIn(3000);
-        }
-
-        private void ShowFishHint(Vector2 panelPosition)
-        {
-            gameUI.Tooltip.Title = "Ryba";
-            gameUI.Tooltip.Body = "Zjedz: +15 zdrowia";
-            gameUI.Tooltip.ShowAt(panelPosition);
         }
 
         private static void Move(VisualElement sample, VisualElement place)

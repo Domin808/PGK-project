@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -13,6 +14,9 @@ namespace PGK.UI
     [RequireComponent(typeof(UIDocument))]
     public class GameUI : MonoBehaviour
     {
+        [SerializeField] private InputActionAsset controls;
+
+        private InputAction cancelAction;
         private VisualElement root;
         private bool isStarted;
         private bool areScreensOpen;
@@ -47,6 +51,9 @@ namespace PGK.UI
         /// <summary>Short messages for the player, e.g. "+1 Drewno" or the reason of a refusal.</summary>
         public MessageFeed Messages { get; private set; }
 
+        /// <summary>What Esc does. A screen that can be closed with it adds its step here.</summary>
+        public CancelSteps CancelSteps { get; private set; }
+
         /// <summary>The running game, or null in a scene without one. Known from Start on.</summary>
         public GameSession Session { get; private set; }
 
@@ -64,6 +71,7 @@ namespace PGK.UI
             OverlayArea = Find<VisualElement>("overlay-area");
             Tooltip = Find<CursorTooltip>("tooltip");
             Messages = new MessageFeed(MessageArea);
+            CancelSteps = new CancelSteps();
 
             // The document builds its elements anew each time it is enabled, so the screens have to be opened again.
             if (isStarted)
@@ -92,6 +100,17 @@ namespace PGK.UI
         }
 
         /// <summary>
+        /// Gives the place of the pointer in panel units, for signs next to it that are about the world.
+        /// Returns false when the pointer is over the interface.
+        /// </summary>
+        public bool TryGetPointerOverWorld(out Vector2 panelPosition)
+        {
+            bool isOverWorld = Pointer.current != null && !IsPointerOverUi();
+            panelPosition = isOverWorld ? ToPanelPosition(Pointer.current.position.ReadValue()) : Vector2.zero;
+            return isOverWorld;
+        }
+
+        /// <summary>
         /// Changes a position from the Input System, in pixels from the bottom left corner,
         /// to panel units counted from the top left corner.
         /// </summary>
@@ -108,7 +127,8 @@ namespace PGK.UI
                 return;
 
             areScreensOpen = true;
-            Session.Input.PointerOverUi = IsPointerOverUi;
+            SetPointerCheck(IsPointerOverUi);
+            ListenToCancel();
             foreach (GameScreen screen in GetComponents<GameScreen>())
                 screen.Open(this);
         }
@@ -119,12 +139,47 @@ namespace PGK.UI
                 return;
 
             areScreensOpen = false;
+            cancelAction.performed -= Cancel;
+            cancelAction.Disable();
             foreach (GameScreen screen in GetComponents<GameScreen>())
                 screen.Close();
 
             // When the scene is closing, the session may already be gone.
             if (Session != null)
-                Session.Input.PointerOverUi = null;
+                SetPointerCheck(null);
+        }
+
+        // Over the interface the mouse neither gives orders nor zooms the camera.
+        private void SetPointerCheck(Func<bool> isPointerOverUi)
+        {
+            Session.Input.PointerOverUi = isPointerOverUi;
+            if (Session.CameraRig != null)
+                Session.CameraRig.PointerOverUi = isPointerOverUi;
+        }
+
+        private void ListenToCancel()
+        {
+            CancelSteps.Set(CancelStep.Resume, TryResume);
+            CancelSteps.Set(CancelStep.Pause, TryPause);
+
+            cancelAction = controls.FindAction("Interface/Cancel", throwIfNotFound: true);
+            cancelAction.performed += Cancel;
+            cancelAction.Enable();
+        }
+
+        private void Cancel(InputAction.CallbackContext context) => CancelSteps.Cancel();
+
+        private bool TryResume()
+        {
+            bool wasPaused = Session.IsPaused;
+            Session.SetPaused(false);
+            return wasPaused;
+        }
+
+        private bool TryPause()
+        {
+            Session.SetPaused(true);
+            return true;
         }
 
         private bool IsPointerOverUi()

@@ -1,0 +1,103 @@
+/* Window of a building: its level, the upgrade and the recipes */
+
+/* The description stays in place. Only the list below it scrolls */
+.building-window__description {
+    flex-shrink: 0;
+    margin-bottom: var(--space-m);
+}
+
+.building-window__caption {
+    margin: var(--space-xs) 0 var(--space-s) 0;
+}
+
+.building-window__highest-level {
+    flex-direction: row;
+    align-items: center;
+}
+
+.building-window__highest-level-text {
+    margin-left: var(--space-s);
+}
+
+/* ---------- One thing to do ---------- */
+
+.action-card__header {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.action-card__icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 12px;
+}
+
+.action-card__texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.action-card__title-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.action-card__title {
+    flex-shrink: 1;
+}
+
+.action-card__time {
+    flex-shrink: 0;
+    margin-left: var(--space-s);
+}
+
+.action-card__footer {
+    flex-direction: row;
+    align-items: center;
+    min-height: 72px;
+    margin-top: var(--space-s);
+}
+
+.action-card__cost,
+.action-card__progress {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    margin-right: var(--space-m);
+}
+
+.action-card__cost > .pgk-cost {
+    min-height: 36px;
+}
+
+/* The same width for every word, so the buttons stand in line */
+.action-card__button {
+    width: 156px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.action-card__reason {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--space-s);
+}
+
+.action-card__reason-text {
+    flex-shrink: 1;
+    margin-left: var(--space-s);
+}
+
+/* ---------- States of the card ---------- */
+
+.action-card__progress,
+.action-card--busy .action-card__cost,
+.action-card--done .action-card__footer,
+.action-card--no-reason .action-card__reason {
+    display: none;
+}
+
+.action-card--busy .action-card__progress {
+    display: flex;
+}

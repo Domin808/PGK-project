@@ -71,8 +71,7 @@ namespace PGK.Tests
         {
             var message = new MessageBubble(MessageKind.Error, "Potrzebujesz narzędzia: siekiera");
             gameUI.MessageArea.Add(message);
-            gameUI.Tooltip.Title = "Skała";
-            gameUI.Tooltip.ShowAt(new Vector2(300f, 300f));
+            gameUI.Tooltip.Show(this, new Vector2(300f, 300f), "Skała", null);
             yield return Layout();
 
             Assert.That(gameUI.IsPointerOver(OnScreen(message)), Is.False, "message");
@@ -201,13 +200,10 @@ namespace PGK.Tests
         [UnityTest]
         public IEnumerator HintStaysOnScreenAndOffPointer()
         {
-            gameUI.Tooltip.Title = "Skała";
-            gameUI.Tooltip.Body = "PPM: rozbijaj";
-            gameUI.Tooltip.Problem = "Wymaga: kilof";
             Rect screen = gameUI.Tooltip.panel.visualTree.worldBound;
             foreach (Vector2 pointer in new[] { screen.min, new Vector2(screen.xMax, 0f), new Vector2(0f, screen.yMax), screen.max, screen.center })
             {
-                gameUI.Tooltip.ShowAt(pointer);
+                gameUI.Tooltip.Show(this, pointer, "Skała", "PPM: rozbijaj", "Wymaga: kilof");
                 yield return Layout();
 
                 Rect hint = gameUI.Tooltip.worldBound;
