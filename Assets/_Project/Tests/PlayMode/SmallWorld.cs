@@ -77,6 +77,13 @@ namespace PGK.Tests
             Time.timeScale = 1f;
             Time.captureDeltaTime = 0f;
             Mouse.Dispose();
+
+            // Buildings placed by the player belong to nobody here, and the next test would find them in its way.
+            foreach (Building building in Object.FindObjectsByType<Building>())
+            {
+                Object.DestroyImmediate(building.gameObject);
+            }
+
             foreach (GameObject item in objects.Where(item => item != null).Reverse())
             {
                 Object.DestroyImmediate(item);
@@ -99,10 +106,13 @@ namespace PGK.Tests
             Assert.That(Hero.Inventory.Add(Item(item), amount), Is.EqualTo(amount), $"{item} fits in");
         }
 
-        public ResourceNode AddNode(string name, Vector3 position)
+        public ResourceNode AddNode(string name, Vector3 position) =>
+            AddNode(Data<ResourceNodeDefinition>("Nodes/" + name), position);
+
+        public ResourceNode AddNode(ResourceNodeDefinition definition, Vector3 position)
         {
             var node = Create("Prefabs/Gathering/ResourceNode", position).GetComponent<ResourceNode>();
-            node.Setup(Data<ResourceNodeDefinition>("Nodes/" + name));
+            node.Setup(definition);
             return node;
         }
 
@@ -151,23 +161,16 @@ namespace PGK.Tests
             Physics.SyncTransforms();
             Vector3 onScreen = View.WorldToScreenPoint(point);
             Assert.That(View.pixelRect.Contains(onScreen), Is.True, $"{point} is on the screen, but at {onScreen}");
-            yield return ClickScreen(button, onScreen);
-        }
-
-        public IEnumerator ClickScreen(MouseButton button, Vector2 point)
-        {
-            Mouse.MovePointer(point);
-            yield return null;
-            Mouse.Press(button);
-            yield return null;
-            Mouse.Release(button);
-            yield return null;
+            yield return Mouse.Click(button, onScreen);
         }
 
         /// <summary>Clicks the middle of an element of the interface.</summary>
         public IEnumerator Click(MouseButton button, VisualElement element)
         {
-            yield return ClickScreen(button, OnScreen(element));
+            yield return Mouse.Click(button, OnScreen(element));
+
+            // The interface answers in the frame after the button is released.
+            yield return null;
         }
 
         /// <summary>Middle of the element in pixels from the bottom left corner, like the mouse position.</summary>

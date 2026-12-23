@@ -4,6 +4,7 @@
     "references": [
         "PGK.Game",
         "PGK.UI",
+        "PGK.Tests.EditMode",
         "Unity.InputSystem",
         "Unity.AI.Navigation",
         "UnityEngine.TestRunner",

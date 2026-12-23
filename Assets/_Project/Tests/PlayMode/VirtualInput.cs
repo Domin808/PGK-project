@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -92,6 +93,26 @@ namespace PGK.Tests
         /// <summary>One notch is 1. A positive number is the wheel turned away from the player.</summary>
         public void Scroll(float notches) =>
             SendMouse(Vector2.zero, new Vector2(0f, notches));
+
+        /// <summary>Clicks at a place in pixels from the bottom left corner of the screen.</summary>
+        public IEnumerator Click(MouseButton button, Vector2 position)
+        {
+            MovePointer(position);
+            yield return null;
+            Press(button);
+            yield return null;
+            Release(button);
+            yield return null;
+        }
+
+        /// <summary>Presses a key for one frame.</summary>
+        public IEnumerator Tap(Key key)
+        {
+            Hold(key);
+            yield return null;
+            Hold();
+            yield return null;
+        }
 
         private void SendMouse(Vector2 delta, Vector2 scroll) =>
             InputSystem.QueueStateEvent(mouse, new MouseState
