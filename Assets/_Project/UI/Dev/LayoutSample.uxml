@@ -1,0 +1,87 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- Sample content for every place of GameUI. The children of an element move to the place of the same name. -->
+    <ui:Style src="ThemeGallery.uss" />
+    <ui:VisualElement name="layout-sample">
+        <ui:VisualElement name="status-area">
+            <pgk:GamePanel class="sample-panel">
+                <pgk:ValueBar title="Zdrowie" kind="Health" value="60" max-value="100" />
+                <ui:VisualElement class="sample-tiles">
+                    <pgk:ItemTile item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" count="12" limit="50" />
+                    <pgk:ItemTile item-name="Kamień" count="3" limit="50" />
+                    <pgk:ItemTile item-name="Włókno" count="0" limit="50" />
+                    <pgk:ItemTile name="sample-fish" item-name="Ryba" count="2" limit="50" is-clickable="true" />
+                    <pgk:ItemTile item-name="Siekiera" is-active="true" />
+                    <pgk:ItemTile item-name="Stara wędka" />
+                    <pgk:ItemTile />
+                    <pgk:ItemTile />
+                </ui:VisualElement>
+            </pgk:GamePanel>
+        </ui:VisualElement>
+        <ui:VisualElement name="objective-area">
+            <pgk:GamePanel title="Cel 5 z 8" class="sample-panel--objective">
+                <pgk:ValueBar title="Wytwórz kilof" value="0" max-value="1" />
+            </pgk:GamePanel>
+        </ui:VisualElement>
+        <ui:VisualElement name="message-area">
+            <pgk:MessageBubble kind="Success" text="+3 Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" />
+            <pgk:MessageBubble kind="Error" text="Potrzebujesz narzędzia: siekiera" />
+            <pgk:MessageBubble kind="Warning" text="Nie uniesiesz więcej: Drewno" />
+            <pgk:MessageBubble kind="Info" text="Najpierw zaznacz bohatera lewym przyciskiem" />
+        </ui:VisualElement>
+        <ui:VisualElement name="build-area">
+            <pgk:GameButton class="sample-building">
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:Label text="Podstawowy warsztat" picking-mode="Ignore" class="pgk-text" />
+                    <ui:VisualElement picking-mode="Ignore" class="gallery-row">
+                        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="10" compact="true" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </pgk:GameButton>
+            <pgk:GameButton class="sample-building">
+                <ui:VisualElement picking-mode="Ignore">
+                    <ui:Label text="Szałas" picking-mode="Ignore" class="pgk-text" />
+                    <ui:VisualElement picking-mode="Ignore" class="gallery-row">
+                        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="8" compact="true" />
+                        <pgk:CostRow item-name="Włókno" owned="0" needed="6" compact="true" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </pgk:GameButton>
+        </ui:VisualElement>
+        <ui:VisualElement name="window-area">
+            <pgk:GamePanel title="Podstawowy warsztat" closable="true">
+                <pgk:GameScrollView>
+                    <ui:VisualElement class="pgk-card">
+                        <ui:Label text="Kilof" class="pgk-text pgk-text--strong" />
+                        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="5" />
+                        <pgk:CostRow item-name="Kamień" owned="3" needed="5" />
+                        <ui:VisualElement class="gallery-row gallery-reason">
+                            <pgk:GameButton text="Wytwórz" primary="true" enabled="false" />
+                            <ui:Label text="Brakuje: Kamień 2" class="pgk-text" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="pgk-card">
+                        <ui:Label text="Solidna wędka" class="pgk-text pgk-text--strong" />
+                        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="4" />
+                        <pgk:CostRow item-name="Włókno" owned="8" needed="6" />
+                        <ui:VisualElement class="gallery-row gallery-reason">
+                            <pgk:GameButton text="Wytwórz" primary="true" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="pgk-card">
+                        <ui:Label text="Solidna siekiera" class="pgk-text pgk-text--strong" />
+                        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="6" />
+                        <pgk:CostRow item-name="Kamień" owned="3" needed="8" />
+                    </ui:VisualElement>
+                </pgk:GameScrollView>
+            </pgk:GamePanel>
+        </ui:VisualElement>
+        <ui:VisualElement name="hint-area">
+            <pgk:GamePanel>
+                <ui:Label text="LPM bohater: zaznacz" class="pgk-text pgk-text--small" />
+                <ui:Label text="PPM: idź lub pracuj" class="pgk-text pgk-text--small" />
+                <ui:Label text="Spacja: do bohatera" class="pgk-text pgk-text--small" />
+                <ui:Label text="H: schowaj podpowiedzi" class="pgk-text pgk-text--small pgk-text--muted" />
+            </pgk:GamePanel>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

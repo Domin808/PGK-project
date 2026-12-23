@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- MessageBubble: from code use ShowIn(area) and Dismiss(), they add the movement. -->
+    <ui:VisualElement class="gallery-messages">
+        <pgk:MessageBubble kind="Info" text="Najpierw zaznacz bohatera" />
+        <pgk:MessageBubble kind="Success" text="Cel wykonany: Otwórz skrzynię" />
+        <pgk:MessageBubble kind="Success" text="+3 Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" />
+        <pgk:MessageBubble kind="Warning" text="Nie uniesiesz więcej: Drewno" />
+        <pgk:MessageBubble kind="Error" text="Potrzebujesz narzędzia: siekiera" />
+    </ui:VisualElement>
+</ui:UXML>

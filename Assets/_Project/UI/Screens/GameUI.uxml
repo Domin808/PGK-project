@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <ui:Style src="GameUI.uss" />
+    <ui:VisualElement name="game-ui" picking-mode="Ignore" class="game-ui">
+        <ui:VisualElement name="columns" picking-mode="Ignore" class="game-ui__columns">
+            <ui:VisualElement name="left-column" picking-mode="Ignore" class="game-ui__side">
+                <ui:VisualElement name="status-area" picking-mode="Ignore" class="game-ui__status" />
+                <ui:VisualElement name="hint-area" picking-mode="Ignore" class="game-ui__hint" />
+            </ui:VisualElement>
+            <ui:VisualElement name="center-column" picking-mode="Ignore" class="game-ui__center">
+                <ui:VisualElement name="message-area" picking-mode="Ignore" class="game-ui__message" />
+                <ui:VisualElement name="build-area" picking-mode="Ignore" class="game-ui__build" />
+            </ui:VisualElement>
+            <ui:VisualElement name="right-column" picking-mode="Ignore" class="game-ui__side">
+                <ui:VisualElement name="objective-area" picking-mode="Ignore" class="game-ui__objective" />
+                <ui:VisualElement name="window-area" picking-mode="Ignore" class="game-ui__window" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="overlay-area" picking-mode="Ignore" class="game-ui__overlay" />
+        <pgk:CursorTooltip name="tooltip" hidden="true" />
+    </ui:VisualElement>
+</ui:UXML>

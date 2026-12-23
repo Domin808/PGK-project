@@ -1,0 +1,60 @@
+/*
+ * The only place with colours and sizes of the interface. Other style sheets use these variables.
+ * Colours come from docs/STYLE.md. Sizes are for a 1920x1080 screen and scale with it,
+ * so 22px is the smallest text allowed: it becomes 14.7 px at 1280x720.
+ */
+:root {
+    /* Surfaces */
+    --color-panel: #16233A;
+    --color-raised: #22344F;
+    --color-border: #3C5374;
+
+    /* Text */
+    --color-text: #F3EFE6;
+    --color-text-muted: #AEBBCB;
+
+    /* Main button, selection, progress */
+    --color-accent: #D9944A;
+    --color-on-accent: #1B1411;
+
+    /* Meaning. Always next to an icon, a number or a word */
+    --color-warning: #FFD166;
+    --color-error: #F0705A;
+    --color-error-on-raised: #FF9E8A; /* Error text on --color-raised, where --color-error is too dark to read */
+    --color-success: #7DBB5A;
+
+    --color-health: #E2513F;
+    --color-health-track: #4A2230;
+
+    --color-disabled: #33415A;
+    --color-on-disabled: #9AA6B8;
+
+    /* Laid over any of the colours above, so hovered and pressed states need no colours of their own */
+    --color-none: rgba(255, 255, 255, 0);
+    --color-highlight: rgba(255, 255, 255, 0.03); /* Any stronger and the text on a hovered button loses contrast */
+    --color-shine: rgba(255, 255, 255, 0.2);
+    --color-shade: rgba(0, 0, 0, 0.3);
+    --color-outline: rgba(8, 13, 24, 0.9);
+    --color-scrim: rgba(8, 13, 24, 0.72);
+
+    /* Text sizes */
+    --text-small: 22px;
+    --text-body: 24px;
+    --text-title: 32px;
+    --text-large: 44px;
+    --letter-spacing-bold: -1px;
+
+    /* Rounded corners */
+    --radius-panel: 22px;
+    --radius-control: 16px;
+    --radius-small: 10px;
+
+    /* Frames */
+    --border: 3px;
+
+    /* Distances */
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 16px;
+    --space-l: 24px;
+}

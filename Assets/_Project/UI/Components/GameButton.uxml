@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!--
+        GameButton: listen to "clicked", it fires for the left and the right mouse button.
+        Next to a disabled button write why it is disabled, in ordinary text.
+        The classes is-hovered and is-pressed only imitate the pointer for this overview.
+    -->
+    <ui:VisualElement>
+        <ui:VisualElement class="gallery-row">
+            <ui:VisualElement class="gallery-stack">
+                <pgk:GameButton text="Zwykły" primary="true" />
+                <pgk:GameButton text="Najechany" primary="true" class="is-hovered" />
+                <pgk:GameButton text="Wciśnięty" primary="true" class="is-pressed" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gallery-stack">
+                <pgk:GameButton text="Zwykły" />
+                <pgk:GameButton text="Najechany" class="is-hovered" />
+                <pgk:GameButton text="Wciśnięty" class="is-pressed" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-row gallery-reason">
+            <pgk:GameButton text="Niedostępny" primary="true" enabled="false" />
+            <ui:Label text="Brakuje: Kamień 2" class="pgk-text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- GamePanel: put any elements inside, long lists in a GameScrollView. With closable="true" listen to "CloseClicked". -->
+    <ui:VisualElement>
+        <pgk:GamePanel title="Podstawowy warsztat" closable="true">
+            <pgk:GameScrollView class="gallery-scroll">
+                <ui:Label text="Panel z tytułem. Dłuższa zawartość się przewija." class="pgk-text" />
+                <pgk:CostRow item-name="Drewno" owned="12" needed="20" />
+                <pgk:CostRow item-name="Kamień" owned="15" needed="15" />
+                <pgk:CostRow item-name="Włókno" owned="2" needed="6" />
+            </pgk:GameScrollView>
+        </pgk:GamePanel>
+        <pgk:GamePanel class="gallery-gap">
+            <ui:Label text="Panel bez tytułu" class="pgk-text" />
+        </pgk:GamePanel>
+    </ui:VisualElement>
+</ui:UXML>

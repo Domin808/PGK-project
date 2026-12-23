@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!--
+        CostRow: owned/needed with a mark. The compact one has no name and fits on a button.
+        On a raised surface (pgk-card, a button) the missing amount gets a lighter red by itself.
+    -->
+    <ui:VisualElement>
+        <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="10" />
+        <pgk:CostRow item-name="Kamień" owned="3" needed="5" />
+        <ui:VisualElement class="pgk-card gallery-row">
+            <pgk:CostRow item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" owned="12" needed="8" compact="true" />
+            <pgk:CostRow item-name="Włókno" owned="0" needed="6" compact="true" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
