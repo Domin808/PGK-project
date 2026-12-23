@@ -9,8 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2084604832954314269}
-  - component: {fileID: 663122527570107717}
   - component: {fileID: 462339611889087675}
+  - component: {fileID: 9115862974464214643}
+  - component: {fileID: 8063703140988299858}
+  - component: {fileID: 1245188214521779764}
   m_Layer: 9
   m_Name: ResourceNode
   m_TagString: Untagged
@@ -31,11 +33,28 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4767147497614320630}
+  - {fileID: 5169234034223697104}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &663122527570107717
-CapsuleCollider:
+--- !u!114 &462339611889087675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334136578603636433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975b11cdc765f4d4c825d9b0f6ea2298, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNode
+  definition: {fileID: 0}
+  searchRadius: 12
+  shape: {fileID: 9115862974464214643}
+  obstacle: {fileID: 8063703140988299858}
+  visual: {fileID: 1245188214521779764}
+--- !u!65 &9115862974464214643
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,12 +71,26 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &462339611889087675
+--- !u!208 &8063703140988299858
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334136578603636433}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Shape: 0
+  m_Extents: {x: 0.5, y: 1, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 1, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!114 &1245188214521779764
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -66,10 +99,49 @@ MonoBehaviour:
   m_GameObject: {fileID: 1334136578603636433}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 975b11cdc765f4d4c825d9b0f6ea2298, type: 3}
+  m_Script: {fileID: 11500000, guid: 82b169b9f1784e2408d1a7c847c46cc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNode
+  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNodeVisual
+  pivot: {fileID: 5169234034223697104}
+  placeholder: {fileID: 8794153288551082979}
+  shakeSeconds: 0.15
+  shakeAngle: 3
+  fallSeconds: 0.8
+  growSeconds: 0.6
   definition: {fileID: 0}
+  model: {fileID: 0}
+--- !u!1 &3520496396660124175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5169234034223697104}
+  m_Layer: 9
+  m_Name: Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5169234034223697104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3520496396660124175}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4767147497614320630}
+  m_Father: {fileID: 2084604832954314269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8794153288551082979
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,7 +173,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2084604832954314269}
+  m_Father: {fileID: 5169234034223697104}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7045588913594793633
 MeshFilter:

@@ -27,7 +27,8 @@ MonoBehaviour:
   interactionRange: 1.6
   blocksPath: 0
   fallsWhenDepleted: 0
-  visualPrefabs: []
+  visualPrefabs:
+  - {fileID: 750181285823956615, guid: 1e069dbaa5dd97040a922d696b51474f, type: 3}
   depletedPrefab: {fileID: 0}
   hitEffectPrefab: {fileID: 0}
   zone: 0
