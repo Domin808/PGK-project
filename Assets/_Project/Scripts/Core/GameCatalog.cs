@@ -31,14 +31,17 @@ namespace PGK
         public IReadOnlyList<ResourceNodeDefinition> Nodes { get; }
         public IReadOnlyList<ObjectiveDefinition> Objectives { get; }
 
+        /// <summary>Reads all data files. Mistakes in them are reported in the console and do not stop the game.</summary>
         public static GameCatalog Load()
         {
-            return new GameCatalog(
+            var catalog = new GameCatalog(
                 Resources.LoadAll<ItemDefinition>("Items"),
                 Resources.LoadAll<RecipeDefinition>("Recipes"),
                 Resources.LoadAll<BuildingDefinition>("Buildings"),
                 Resources.LoadAll<ResourceNodeDefinition>("Nodes"),
                 Resources.LoadAll<ObjectiveDefinition>("Objectives"));
+            GameCatalogCheck.LogProblems(catalog);
+            return catalog;
         }
 
         /// <summary>Recipes crafted in the given building at any of its levels.</summary>

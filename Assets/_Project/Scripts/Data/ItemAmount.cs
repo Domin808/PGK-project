@@ -18,5 +18,8 @@ namespace PGK
 
         public ItemDefinition Item => item;
         public int Amount => amount;
+
+        /// <summary>True for a line left unfilled in the Inspector. It stands for nothing.</summary>
+        public bool IsBlank => item == null || amount <= 0;
     }
 }

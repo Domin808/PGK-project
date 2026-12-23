@@ -46,7 +46,9 @@ namespace PGK
 
             Current = clamped;
             Changed?.Invoke();
-            if (Current <= 0f)
+
+            // A listener of Changed may have dealt more damage, so ask about this change and not about Current.
+            if (clamped <= 0f)
             {
                 Died?.Invoke();
             }

@@ -102,7 +102,9 @@ namespace PGK
             return missing;
         }
 
-        /// <summary>Pays the whole cost or, when anything is missing, nothing at all.</summary>
+        /// <summary>
+        /// Pays the whole cost or, when anything is missing, nothing at all. Blank lines of the cost are free.
+        /// </summary>
         public bool TrySpend(IReadOnlyList<ItemAmount> cost)
         {
             if (!Has(cost))
@@ -110,17 +112,21 @@ namespace PGK
                 return false;
             }
 
-            if (cost.Count == 0)
-            {
-                return true;
-            }
-
+            bool anythingPaid = false;
             foreach (ItemAmount line in cost)
             {
-                ChangeCount(line.Item, -line.Amount);
+                if (!line.IsBlank)
+                {
+                    ChangeCount(line.Item, -line.Amount);
+                    anythingPaid = true;
+                }
             }
 
-            Changed?.Invoke();
+            if (anythingPaid)
+            {
+                Changed?.Invoke();
+            }
+
             return true;
         }
 
@@ -150,7 +156,7 @@ namespace PGK
             int total = 0;
             for (int i = 0; i < cost.Count; i++)
             {
-                if (cost[i].Item == item)
+                if (cost[i].Item == item && !cost[i].IsBlank)
                 {
                     total += cost[i].Amount;
                 }

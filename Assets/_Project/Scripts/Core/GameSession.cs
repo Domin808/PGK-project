@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
+using UnityEditor.SceneManagement;
+#endif
 
 namespace PGK
 {
@@ -77,7 +80,16 @@ namespace PGK
         public void Restart()
         {
             SetPaused(false);
-            SceneManager.LoadScene(gameObject.scene.buildIndex);
+            Scene scene = gameObject.scene;
+#if UNITY_EDITOR
+            // Test scenes are not on the build list. They have no index and only the editor can load them.
+            if (scene.buildIndex < 0)
+            {
+                EditorSceneManager.LoadSceneInPlayMode(scene.path, new LoadSceneParameters(LoadSceneMode.Single));
+                return;
+            }
+#endif
+            SceneManager.LoadScene(scene.buildIndex);
         }
     }
 }
