@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- ValueBar: a label, a number and a bar. The compact one is for places like the space above the hero's head. -->
+    <ui:VisualElement class="gallery-bars">
+        <pgk:ValueBar title="Zdrowie" kind="Health" value="60" max-value="100" />
+        <pgk:ValueBar title="Podstawowy warsztat" value="0.45" show-percent="true" />
+        <pgk:ValueBar title="Zbierz drewno" value="10" max-value="10" />
+        <pgk:ValueBar title="Pusty" value="0" max-value="10" />
+        <pgk:ValueBar kind="Health" value="60" max-value="100" compact="true" />
+    </ui:VisualElement>
+</ui:UXML>

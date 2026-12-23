@@ -1,0 +1,61 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <ui:Style src="ThemeGallery.uss" />
+    <ui:Template name="Typography" src="../Components/Typography.uxml" />
+    <ui:Template name="GameButton" src="../Components/GameButton.uxml" />
+    <ui:Template name="ValueBar" src="../Components/ValueBar.uxml" />
+    <ui:Template name="ItemTile" src="../Components/ItemTile.uxml" />
+    <ui:Template name="CostRow" src="../Components/CostRow.uxml" />
+    <ui:Template name="GamePanel" src="../Components/GamePanel.uxml" />
+    <ui:Template name="MessageBubble" src="../Components/MessageBubble.uxml" />
+    <ui:Template name="CursorTooltip" src="../Components/CursorTooltip.uxml" />
+    <ui:VisualElement name="gallery" class="gallery">
+        <ui:VisualElement class="gallery__header">
+            <ui:Label text="Elementy interfejsu" class="pgk-text pgk-text--title" />
+            <pgk:GameButton name="show-layout" text="Pokaż układ ekranu" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery__columns">
+            <ui:VisualElement class="gallery__column">
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Przycisk główny i zwykły" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="GameButton" />
+                    <ui:VisualElement class="gallery-row gallery-reason">
+                        <pgk:GameButton name="click-test" text="Kliknij LPM lub PPM" />
+                        <ui:Label name="click-count" text="LPM: 0, PPM: 0" class="pgk-text" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Tekst" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="Typography" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gallery__column">
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Kafelek przedmiotu" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="ItemTile" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Pasek z liczbą" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="ValueBar" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Wiersz kosztu" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="CostRow" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gallery__column">
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Panel" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="GamePanel" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Dymek komunikatu" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="MessageBubble" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gallery__section">
+                    <ui:Label text="Podpowiedź przy kursorze" class="pgk-text pgk-text--strong gallery__caption" />
+                    <ui:Instance template="CursorTooltip" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

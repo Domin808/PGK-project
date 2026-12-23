@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!--
+        CursorTooltip: lines without text are hidden. The game has one, GameUI.Tooltip.
+        Move it with ShowAt(gameUI.ToPanelPosition(pointer)) and take it away with Hide().
+    -->
+    <ui:VisualElement class="gallery-tooltips">
+        <pgk:CursorTooltip title="Drzewo" body="PPM: ścinaj" />
+        <pgk:CursorTooltip title="Skała" body="PPM: rozbijaj" problem="Wymaga: kilof" />
+        <pgk:CursorTooltip title="Ryba" />
+    </ui:VisualElement>
+</ui:UXML>
