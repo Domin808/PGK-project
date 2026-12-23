@@ -1,0 +1,86 @@
+/* Places on the screen. Three columns keep them from covering one another at any size. */
+
+.game-ui {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.game-ui__world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+/* The code moves it by the position of the hero's head, so the middle of its lower edge has to be at 0, 0 */
+.game-ui__over-hero {
+    position: absolute;
+    left: -48px;
+    top: -18px;
+    width: 96px;
+}
+
+.game-ui__columns {
+    flex-grow: 1;
+    flex-direction: row;
+    padding: var(--space-l);
+}
+
+.game-ui__side {
+    width: 540px;
+    flex-shrink: 0;
+    justify-content: space-between;
+}
+
+.game-ui__center {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    justify-content: space-between;
+    padding: 0 var(--space-l);
+}
+
+.game-ui__status,
+.game-ui__hint {
+    flex-shrink: 0;
+    align-items: flex-start;
+}
+
+.game-ui__message {
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.game-ui__build {
+    flex-shrink: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.game-ui__objective {
+    flex-shrink: 0;
+    align-items: flex-end;
+    margin-bottom: var(--space-m);
+}
+
+/* Takes the rest of the column, so a long window scrolls instead of leaving the screen */
+.game-ui__window {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.game-ui__overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}

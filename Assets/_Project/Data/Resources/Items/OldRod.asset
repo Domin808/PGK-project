@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840f78cfdfba0684baa82baa1bf05183, type: 3}
+  m_Name: OldRod
+  m_EditorClassIdentifier: PGK.Game::PGK.ItemDefinition
+  id: 
+  displayName: "Stara w\u0119dka"
+  description: "\u0141owi ryby, cho\u0107 powoli."
+  icon: {fileID: 0}
+  sortOrder: 60
+  unique: 1
+  carryBonus: 0
+  healAmount: 0
+  toolKind: {fileID: 11400000, guid: cc6be90bd5266cc4ca4ae7cafa050b21, type: 2}
+  toolPower: 1
+  heldPrefab: {fileID: 0}
+  wornPartName: 

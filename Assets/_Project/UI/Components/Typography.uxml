@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!-- Text looks. Add pgk-text and one or more of its variants to a Label. -->
+    <ui:VisualElement>
+        <ui:Label text="Duży nagłówek" class="pgk-text pgk-text--large" />
+        <ui:Label text="Tytuł okna" class="pgk-text pgk-text--title" />
+        <ui:Label text="Zwykły tekst w oknie" class="pgk-text" />
+        <ui:Label text="Najmniejszy, drugorzędny tekst" class="pgk-text pgk-text--small pgk-text--muted" />
+        <ui:Label text="ąćęłńóśźż ĄĆĘŁŃÓŚŹŻ" class="pgk-text" />
+        <ui:Label text="ąćęłńóśźż ĄĆĘŁŃÓŚŹŻ" class="pgk-text pgk-text--strong" />
+        <ui:Label text="ąćęłńóśźż ĄĆĘŁŃÓŚŹŻ" class="pgk-text pgk-text--title" />
+    </ui:VisualElement>
+</ui:UXML>

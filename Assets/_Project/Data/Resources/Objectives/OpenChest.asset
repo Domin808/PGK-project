@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de7f8a35c9225b14b89a08e932975915, type: 3}
+  m_Name: OpenChest
+  m_EditorClassIdentifier: PGK.Game::PGK.ObjectiveDefinition
+  id: 
+  displayName: "Otw\xF3rz skrzyni\u0119 na pla\u017Cy"
+  description: "Morze wyrzuci\u0142o na brzeg Twoj\u0105 skrzyni\u0119 z ekwipunkiem."
+  icon: {fileID: 0}
+  sortOrder: 10
+  kind: 0
+  item: {fileID: 11400000, guid: 2be2e7a6b47d86c4f84d3ac42e59e8a6, type: 2}
+  building: {fileID: 0}
+  target: 1

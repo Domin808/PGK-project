@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pgk="PGK.UI">
+    <!--
+        ItemTile: without item-name it is an empty place, without icon it shows two letters of the name.
+        Only a tile with is-clickable="true" reacts to the pointer. Listen to "Clicked".
+    -->
+    <ui:VisualElement class="gallery-tiles">
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" count="12" limit="50" />
+            <ui:Label text="Z ikoną" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Kamień" count="50" limit="50" />
+            <ui:Label text="Bez ikony" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Drewno" icon="project://database/Assets/_Project/UI/Dev/SampleIcon.png" count="0" limit="50" />
+            <ui:Label text="Zero sztuk" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile />
+            <ui:Label text="Pusty" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Siekiera" is-active="true" />
+            <ui:Label text="W użyciu" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Ryba" count="3" limit="50" is-clickable="true" class="is-hovered" />
+            <ui:Label text="Najechany" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Ryba" count="3" limit="50" is-clickable="true" class="is-pressed" />
+            <ui:Label text="Wciśnięty" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gallery-tile">
+            <pgk:ItemTile item-name="Ryba" count="3" limit="50" is-clickable="true" enabled="false" />
+            <ui:Label text="Niedostępny" class="pgk-text pgk-text--small pgk-text--muted" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,41 @@
+# Text files are stored and checked out with LF, the way Unity writes them.
+* text=auto eol=lf
+
+# Windows scripts need CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Unity YAML
+*.anim text
+*.asset text
+*.controller text
+*.mat text
+*.meta text
+*.overrideController text
+*.playable text
+*.prefab text
+*.preset text
+*.unity text
+
+# Unity writes these as binary even with text serialization
+LightingData.asset binary
+NavMesh*.asset binary
+
+# Git LFS: models
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/_Project/Art/**/Meshes/*.asset filter=lfs diff=lfs merge=lfs -text
+
+# Git LFS: textures
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+
+# Git LFS: audio
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+
+# Git LFS: fonts
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text

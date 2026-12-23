@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a7a720e741ac74aaec0aa2b80c24d5, type: 3}
+  m_Name: LooseStones
+  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNodeDefinition
+  id: 
+  displayName: Kamienie
+  description: "Mo\u017Cna je zebra\u0107 go\u0142ymi r\u0119kami."
+  icon: {fileID: 0}
+  sortOrder: 30
+  item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
+  requiredTool: {fileID: 0}
+  activity: 4
+  totalAmount: 2
+  amountPerCycle: 1
+  secondsPerCycle: 1
+  respawnSeconds: 120
+  interactionRange: 1.6
+  blocksPath: 0
+  fallsWhenDepleted: 0
+  visualPrefabs:
+  - {fileID: 750181285823956615, guid: 1e069dbaa5dd97040a922d696b51474f, type: 3}
+  depletedPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 0}
+  zone: 0
+  springCount: 30
+  snowCount: 10

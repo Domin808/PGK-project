@@ -1,0 +1,116 @@
+.gallery {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px 28px;
+    background-color: var(--color-panel);
+}
+
+.gallery__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.gallery__columns {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.gallery__column {
+    width: 596px;
+}
+
+.gallery__section {
+    margin-bottom: 14px;
+}
+
+.gallery__caption {
+    margin-bottom: 8px;
+}
+
+.gallery-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.gallery-stack {
+    width: 270px;
+    margin-right: 16px;
+}
+
+.gallery-stack > .pgk-button {
+    margin-bottom: 8px;
+}
+
+.gallery-reason {
+    margin-bottom: 8px;
+}
+
+.gallery-reason > .pgk-text {
+    margin-left: 16px;
+}
+
+.gallery-bars > .pgk-bar {
+    margin-bottom: 10px;
+}
+
+.gallery-tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.gallery-tile {
+    width: 148px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.gallery-tile > .pgk-tile {
+    margin: 0 0 2px 0;
+}
+
+.gallery-scroll {
+    height: 140px;
+}
+
+.gallery-gap {
+    margin-top: 10px;
+}
+
+.gallery-messages {
+    align-items: flex-start;
+}
+
+.gallery-tooltips {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+/* In the overview the hints stand in a row instead of following the pointer */
+.gallery-tooltips > .pgk-tooltip {
+    position: relative;
+    margin-right: 16px;
+}
+
+.sample-panel {
+    width: 100%;
+}
+
+.sample-panel--objective {
+    width: 460px;
+}
+
+.sample-tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.sample-building {
+    margin: 0 8px;
+}

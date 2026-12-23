@@ -1,0 +1,331 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 991619daa56cb1f418a2137bb05e5e11, type: 3}
+  m_Name: IslandShape
+  m_EditorClassIdentifier: PGK.Art.Editor::PGK.EditorTools.IslandShape
+  seed: 7
+  cellSize: 1.3
+  chunksPerSide: 4
+  coastRadius: 104.5
+  coastRoughness: 3
+  beachWidth: 19
+  narrowBeachWidth: 7
+  seabedDepth: 6
+  bays:
+  - direction: 180
+    halfWidth: 30
+    depth: -3
+  - direction: 238
+    halfWidth: 13
+    depth: 16
+  - direction: 111
+    halfWidth: 12
+    depth: 13
+  - direction: 77
+    halfWidth: 9
+    depth: 8
+  - direction: 353
+    halfWidth: 13
+    depth: 9
+  coastCliffs:
+  - from: 262
+    to: 334
+    rampAtEnd: 24
+  - from: 10
+    to: 60
+    rampAtEnd: 0
+  - from: 131
+    to: 146
+    rampAtEnd: 0
+  - from: 206
+    to: 222
+    rampAtEnd: 0
+  meadowHeight: 2.2
+  hills:
+  - name: West hill
+    center: {x: -58, y: -28}
+    radius: 8
+    height: 7.5
+    slopeLength: 21
+    cliffs:
+      from: 155
+      to: 300
+      rampAtEnd: 0
+    roughness: 0.12
+    topSlope: 0
+  - name: East hill
+    center: {x: 52, y: -24}
+    radius: 7
+    height: 7
+    slopeLength: 19
+    cliffs:
+      from: 150
+      to: 290
+      rampAtEnd: 0
+    roughness: 0.12
+    topSlope: 0
+  - name: West headland
+    center: {x: -53, y: -75}
+    radius: 7
+    height: 4
+    slopeLength: 13
+    cliffs:
+      from: 135
+      to: 275
+      rampAtEnd: 0
+    roughness: 0.12
+    topSlope: 0
+  - name: East headland
+    center: {x: 62, y: -70}
+    radius: 7
+    height: 4
+    slopeLength: 13
+    cliffs:
+      from: 120
+      to: 250
+      rampAtEnd: 0
+    roughness: 0.12
+    topSlope: 0
+  - name: Knoll
+    center: {x: 13, y: -21}
+    radius: 5
+    height: 3.6
+    slopeLength: 11
+    cliffs:
+      from: 140
+      to: 280
+      rampAtEnd: 0
+    roughness: 0.12
+    topSlope: 0
+  - name: Boulder west
+    center: {x: -27, y: -36}
+    radius: 2.2
+    height: 2.6
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Boulder west small
+    center: {x: -24, y: -38.5}
+    radius: 1.4
+    height: 1.5
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Boulder east
+    center: {x: 36, y: -46}
+    radius: 2.6
+    height: 3
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  snowHeight: 8
+  cliffOffset: 4
+  rampLength: 17
+  passes:
+  - x: -30
+    halfWidth: 6.5
+  - x: 38
+    halfWidth: 6.5
+  - x: 90
+    halfWidth: 26
+  lakeCenter: {x: -36, y: 40}
+  lakeRadii: {x: 18, y: 13}
+  lakeDirection: 115
+  iceDepth: 0.9
+  rocks:
+  - name: Mountain foot
+    center: {x: 45, y: 71}
+    radius: 27
+    height: 4
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.22
+    topSlope: 0.08
+  - name: Mountain west spur
+    center: {x: 20, y: 68}
+    radius: 8
+    height: 4
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.3
+    topSlope: 0.15
+  - name: Mountain south spur
+    center: {x: 52, y: 47}
+    radius: 7.5
+    height: 3.6
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.3
+    topSlope: 0.15
+  - name: Mountain shoulder
+    center: {x: 47, y: 75}
+    radius: 19
+    height: 4.2
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.28
+    topSlope: 0.08
+  - name: Mountain ridge
+    center: {x: 40, y: 70}
+    radius: 12
+    height: 3.8
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.3
+    topSlope: 0.1
+  - name: Mountain crest
+    center: {x: 42, y: 72}
+    radius: 6
+    height: 2.6
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.3
+    topSlope: 0.15
+  - name: Mountain peak
+    center: {x: 43.5, y: 73.5}
+    radius: 1.8
+    height: 2.5
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.2
+    topSlope: 0.5
+  - name: Outcrop lake
+    center: {x: -58, y: 52}
+    radius: 4
+    height: 3.6
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop lake small
+    center: {x: -53.5, y: 56}
+    radius: 2
+    height: 1.9
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop west
+    center: {x: -66, y: 24}
+    radius: 4.5
+    height: 3.2
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop middle
+    center: {x: -6, y: 29}
+    radius: 3.2
+    height: 3
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop middle small
+    center: {x: -2, y: 32}
+    radius: 1.8
+    height: 1.7
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop north
+    center: {x: -12, y: 62}
+    radius: 4.2
+    height: 4
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop north small
+    center: {x: -17, y: 58}
+    radius: 2.4
+    height: 2
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  - name: Outcrop east
+    center: {x: 60, y: 28}
+    radius: 3.2
+    height: 2.8
+    slopeLength: 0
+    cliffs:
+      from: 0
+      to: 360
+      rampAtEnd: 0
+    roughness: 0.35
+    topSlope: 0.25
+  wreckPosition: {x: 9.5, y: -99.5}
+  wreckDirection: -105
+  debris:
+  - {x: -7, y: -101}
+  - {x: -22, y: -94}
+  - {x: 24, y: -95}
+  bushCount: 46
+  flowerCount: 60
+  snowPileCount: 44
+  iceCount: 20

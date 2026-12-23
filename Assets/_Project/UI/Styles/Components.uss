@@ -1,0 +1,665 @@
+/*
+ * Looks of the building blocks. Colours and sizes come only from Theme.uss.
+ * Examples of every block in every state are in UI/Components/.
+ */
+
+:root {
+    color: var(--color-text);
+    font-size: var(--text-body);
+}
+
+/* ---------- Text ---------- */
+
+.pgk-text {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    white-space: normal;
+}
+
+.pgk-text--small {
+    font-size: var(--text-small);
+}
+
+.pgk-text--muted {
+    color: var(--color-text-muted);
+}
+
+.pgk-text--strong {
+}
+
+.pgk-text--title {
+    font-size: var(--text-title);
+    text-shadow: 0 3px 0 var(--color-outline);
+}
+
+.pgk-text--large {
+    font-size: var(--text-large);
+    text-shadow: 0 3px 0 var(--color-outline);
+}
+
+/* The built-in font has no bold cut. The game thickens its letters and spreads them out, so they are pulled back */
+.pgk-text--strong,
+.pgk-text--title,
+.pgk-text--large,
+.pgk-panel__title,
+.pgk-button,
+.pgk-item-icon__letters,
+.pgk-tile__count,
+.pgk-bar__number,
+.pgk-cost__amount,
+.pgk-message__text,
+.pgk-tooltip__title,
+.pgk-tooltip__problem-text {
+    -unity-font-style: bold;
+    letter-spacing: var(--letter-spacing-bold);
+}
+
+/* ---------- Icons ---------- */
+
+.pgk-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background-size: contain;
+    -unity-background-image-tint-color: var(--color-text);
+}
+
+.pgk-icon--check {
+    background-image: url("../Icons/Check.svg");
+    -unity-background-image-tint-color: var(--color-success);
+}
+
+.pgk-icon--cross {
+    background-image: url("../Icons/Cross.svg");
+    -unity-background-image-tint-color: var(--color-error);
+}
+
+.pgk-icon--info {
+    background-image: url("../Icons/Info.svg");
+}
+
+.pgk-icon--warning {
+    background-image: url("../Icons/Warning.svg");
+    -unity-background-image-tint-color: var(--color-warning);
+}
+
+.pgk-icon--heart {
+    background-image: url("../Icons/Heart.svg");
+    -unity-background-image-tint-color: var(--color-health);
+}
+
+/* On a button it is a symbol of an action, not of an error */
+.pgk-button > .pgk-icon {
+    -unity-background-image-tint-color: var(--color-text);
+}
+
+/* Picture of an item, or two letters of its name when there is no picture */
+.pgk-item-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background-size: contain;
+}
+
+.pgk-item-icon__letters {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-small);
+    -unity-text-align: middle-center;
+}
+
+/* ---------- Panel ---------- */
+
+.pgk-panel {
+    padding: var(--space-m) var(--space-l) var(--space-l) var(--space-l);
+    background-color: var(--color-panel);
+    border-width: var(--border);
+    border-color: var(--color-border);
+    border-radius: var(--radius-panel);
+    background-image: url("../Textures/Grid.png");
+    background-repeat: repeat;
+    background-size: 64px 64px;
+    -unity-background-image-tint-color: var(--color-raised);
+}
+
+.pgk-panel__header {
+    flex-shrink: 0;
+    margin-bottom: var(--space-m);
+}
+
+.pgk-panel__title-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+}
+
+.pgk-panel__title {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 1;
+    color: var(--color-text);
+    font-size: var(--text-title);
+    text-shadow: 0 3px 0 var(--color-outline);
+    white-space: normal;
+}
+
+/* A seam, like the ones on the hero's coat */
+.pgk-panel__stitch {
+    height: 4px;
+    margin-top: var(--space-s);
+    background-image: url("../Textures/Stitch.png");
+    background-repeat: repeat no-repeat;
+    background-position: left center;
+    background-size: 28px 4px;
+    -unity-background-image-tint-color: var(--color-accent);
+}
+
+.pgk-panel__content {
+    flex-shrink: 1;
+}
+
+.pgk-panel--no-title {
+    padding-top: var(--space-l);
+}
+
+.pgk-panel--no-title > .pgk-panel__header {
+    display: none;
+}
+
+/* Raised part of a panel, e.g. one recipe on a list */
+.pgk-card {
+    flex-shrink: 0;
+    margin-bottom: var(--space-s);
+    padding: var(--space-m);
+    background-color: var(--color-raised);
+    border-radius: var(--radius-control);
+}
+
+/* ---------- Button ---------- */
+
+.pgk-button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 64px;
+    margin: 0;
+    padding: 8px 24px 8px 24px;
+    border-width: var(--border);
+    border-bottom-width: 7px;
+    border-radius: var(--radius-control);
+    border-color: var(--color-border);
+    background-color: var(--color-raised);
+    background-image: url("../Textures/Overlay.png");
+    -unity-background-image-tint-color: var(--color-none);
+    color: var(--color-text);
+    font-size: var(--text-body);
+    -unity-text-align: middle-center;
+    transition-duration: 0.08s;
+    transition-property: -unity-background-image-tint-color, border-color;
+}
+
+.pgk-button--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-shade);
+    color: var(--color-on-accent);
+}
+
+.pgk-button--square {
+    width: 56px;
+    min-height: 56px;
+    height: 56px;
+    padding: 0;
+}
+
+.pgk-button:hover,
+.pgk-button.is-hovered {
+    -unity-background-image-tint-color: var(--color-highlight);
+    border-color: var(--color-text);
+}
+
+/* The thick lower edge goes flat. The outer size stays the same, so the pointer never slips off */
+.pgk-button:active,
+.pgk-button.is-pressed {
+    -unity-background-image-tint-color: var(--color-shade);
+    border-color: var(--color-text);
+    border-bottom-width: var(--border);
+    padding-top: 12px;
+}
+
+.pgk-button--square:active,
+.pgk-button--square.is-pressed {
+    padding-top: 4px;
+}
+
+.pgk-button:disabled,
+.pgk-button:disabled:hover,
+.pgk-button:disabled:active {
+    -unity-background-image-tint-color: var(--color-none);
+    background-color: var(--color-disabled);
+    border-color: var(--color-disabled);
+    border-bottom-width: var(--border);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: var(--color-on-disabled);
+    opacity: 1;
+}
+
+.pgk-button--square:disabled,
+.pgk-button--square:disabled:hover {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* ---------- Bar with a number ---------- */
+
+.pgk-bar {
+    flex-shrink: 0;
+}
+
+.pgk-bar__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+}
+
+.pgk-bar__icon {
+    display: none;
+    margin-right: var(--space-s);
+}
+
+.pgk-bar__label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+}
+
+.pgk-bar__number {
+    margin: 0 0 0 var(--space-m);
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    -unity-text-align: middle-right;
+}
+
+.pgk-bar__track {
+    height: 24px;
+    overflow: hidden;
+    background-color: var(--color-raised);
+    border-width: var(--border);
+    border-color: var(--color-border);
+    border-radius: 12px;
+}
+
+.pgk-bar__fill {
+    height: 100%;
+    background-color: var(--color-accent);
+    border-top-width: 6px;
+    border-top-color: var(--color-shine);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    transition-duration: 0.15s;
+    transition-property: width;
+}
+
+.pgk-bar--health > .pgk-bar__header > .pgk-bar__icon {
+    display: flex;
+}
+
+.pgk-bar--health > .pgk-bar__track {
+    background-color: var(--color-health-track);
+}
+
+.pgk-bar--health > .pgk-bar__track > .pgk-bar__fill {
+    background-color: var(--color-health);
+}
+
+/* Only the bar, for places where the number is shown elsewhere, e.g. above the hero's head */
+.pgk-bar--compact > .pgk-bar__header {
+    display: none;
+}
+
+.pgk-bar--compact > .pgk-bar__track {
+    height: 18px;
+    border-color: var(--color-panel);
+    border-radius: 9px;
+}
+
+.pgk-bar--compact > .pgk-bar__track > .pgk-bar__fill {
+    border-top-width: 4px;
+}
+
+/* ---------- Item tile ---------- */
+
+.pgk-tile {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    margin: 0 var(--space-s) var(--space-s) 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-raised);
+    border-width: var(--border);
+    border-color: var(--color-border);
+    border-radius: var(--radius-control);
+    background-image: url("../Textures/Overlay.png");
+    -unity-background-image-tint-color: var(--color-none);
+    transition-duration: 0.08s;
+    transition-property: -unity-background-image-tint-color, border-color, scale;
+}
+
+.pgk-tile__icon {
+    width: 60px;
+    height: 60px;
+}
+
+.pgk-tile__icon > .pgk-item-icon__letters {
+    font-size: var(--text-title);
+}
+
+.pgk-tile__count {
+    display: none;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-small);
+    -unity-text-align: middle-center;
+}
+
+.pgk-tile--counted > .pgk-tile__icon {
+    width: 56px;
+    height: 56px;
+}
+
+.pgk-tile--counted > .pgk-tile__count {
+    display: flex;
+}
+
+/* The item is known, but the hero has none */
+.pgk-tile--none > .pgk-tile__icon {
+    opacity: 0.45;
+}
+
+.pgk-tile--none > .pgk-tile__count {
+    color: var(--color-text-muted);
+}
+
+/* No more fits, which also explains why the hero stops gathering */
+.pgk-tile--full > .pgk-tile__count {
+    color: var(--color-warning);
+}
+
+/* No item at all: a hollow place */
+.pgk-tile--empty {
+    background-color: var(--color-panel);
+    border-color: var(--color-raised);
+}
+
+.pgk-tile--empty > .pgk-tile__icon {
+    display: none;
+}
+
+/* The item in use has a tab at the lower edge, so the frame colour is not the only sign */
+.pgk-tile__marker {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 27px;
+    width: 40px;
+    height: 8px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    background-color: var(--color-accent);
+}
+
+.pgk-tile--active {
+    border-color: var(--color-accent);
+}
+
+.pgk-tile--active > .pgk-tile__marker {
+    display: flex;
+}
+
+.pgk-tile--clickable:hover,
+.pgk-tile--clickable.is-hovered {
+    -unity-background-image-tint-color: var(--color-highlight);
+    border-color: var(--color-text);
+}
+
+.pgk-tile--clickable:active,
+.pgk-tile--clickable.is-pressed {
+    -unity-background-image-tint-color: var(--color-shade);
+    border-color: var(--color-text);
+    padding-top: 6px;
+}
+
+.pgk-tile:disabled,
+.pgk-tile:disabled:hover,
+.pgk-tile:disabled:active {
+    -unity-background-image-tint-color: var(--color-none);
+    background-color: var(--color-disabled);
+    border-color: var(--color-disabled);
+    padding-top: 0;
+    opacity: 1;
+}
+
+.pgk-tile:disabled > .pgk-tile__icon {
+    opacity: 0.45;
+}
+
+.pgk-tile:disabled > .pgk-tile__count {
+    color: var(--color-on-disabled);
+}
+
+/* ---------- Cost row ---------- */
+
+.pgk-cost {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 44px;
+}
+
+.pgk-cost__icon {
+    margin-right: var(--space-s);
+}
+
+.pgk-cost__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 var(--space-m) 0 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+}
+
+.pgk-cost__amount {
+    margin: 0 var(--space-s) 0 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    -unity-text-align: middle-right;
+}
+
+.pgk-cost__mark {
+    width: 24px;
+    height: 24px;
+}
+
+.pgk-cost--missing > .pgk-cost__amount {
+    color: var(--color-error);
+}
+
+.pgk-button .pgk-cost--missing > .pgk-cost__amount,
+.pgk-card .pgk-cost--missing > .pgk-cost__amount {
+    color: var(--color-error-on-raised);
+}
+
+/* Without the name, for places as small as a button */
+.pgk-cost--compact {
+    margin-right: var(--space-m);
+}
+
+.pgk-cost--compact > .pgk-cost__name {
+    display: none;
+}
+
+/* ---------- Message bubble ---------- */
+
+.pgk-message {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 56px;
+    max-width: 720px;
+    margin-bottom: var(--space-s);
+    padding: 8px 24px 8px 16px;
+    background-color: var(--color-panel);
+    border-width: var(--border);
+    border-color: var(--color-border);
+    border-radius: 28px;
+    transition-duration: 0.18s;
+    transition-property: opacity, translate, scale;
+}
+
+.pgk-message__icon {
+    margin-right: var(--space-s);
+}
+
+.pgk-message__text {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    white-space: normal;
+}
+
+.pgk-message--success {
+    border-color: var(--color-success);
+}
+
+.pgk-message--warning {
+    border-color: var(--color-warning);
+}
+
+.pgk-message--error {
+    border-color: var(--color-error);
+}
+
+.pgk-message--hidden {
+    opacity: 0;
+    translate: 0 -16px;
+}
+
+/* ---------- Something has just changed ---------- */
+
+.pgk-tile.pgk-pulse {
+    scale: 1.1 1.1;
+}
+
+.pgk-message.pgk-pulse {
+    scale: 1.06 1.06;
+}
+
+/* ---------- Hint at the pointer ---------- */
+
+.pgk-tooltip {
+    position: absolute;
+    max-width: 480px;
+    padding: 10px 18px 12px 18px;
+    background-color: var(--color-panel);
+    border-width: var(--border);
+    border-color: var(--color-border);
+    border-radius: var(--radius-control);
+}
+
+.pgk-tooltip--hidden {
+    display: none;
+}
+
+.pgk-tooltip__title {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: var(--text-body);
+    white-space: normal;
+}
+
+.pgk-tooltip__body {
+    margin: 2px 0 0 0;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    white-space: normal;
+}
+
+.pgk-tooltip__problem {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--space-xs);
+}
+
+.pgk-tooltip__problem-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: var(--space-s);
+}
+
+.pgk-tooltip__problem-text {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    color: var(--color-error);
+    font-size: var(--text-small);
+    white-space: normal;
+}
+
+/* ---------- Scrolled list ---------- */
+
+.pgk-scroll .unity-scroller--vertical {
+    width: 14px;
+    margin-left: var(--space-s);
+    background-color: var(--color-none);
+    border-width: 0;
+}
+
+.pgk-scroll .unity-scroller__low-button,
+.pgk-scroll .unity-scroller__high-button {
+    display: none;
+}
+
+.pgk-scroll .unity-scroller--vertical > .unity-scroller__slider {
+    width: 14px;
+    min-width: 0;
+    margin: 0;
+}
+
+.pgk-scroll .unity-base-slider__tracker {
+    background-color: var(--color-raised);
+    border-width: 0;
+    border-radius: 7px;
+}
+
+.pgk-scroll .unity-base-slider__dragger {
+    width: 14px;
+    left: 0;
+    margin: 0;
+    background-color: var(--color-border);
+    border-width: 0;
+    border-radius: 7px;
+}
+
+.pgk-scroll .unity-base-slider__dragger:hover {
+    background-color: var(--color-accent);
+}

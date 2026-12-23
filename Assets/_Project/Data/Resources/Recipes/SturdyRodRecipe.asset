@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c9a878e700264478727ee013a9fc45, type: 3}
+  m_Name: SturdyRodRecipe
+  m_EditorClassIdentifier: PGK.Game::PGK.RecipeDefinition
+  id: 
+  displayName: "Solidna w\u0119dka"
+  description: "\u0141owi ryby znacznie szybciej ni\u017C stara w\u0119dka."
+  icon: {fileID: 0}
+  sortOrder: 20
+  result:
+    item: {fileID: 11400000, guid: c167337388e0268449f4a5b2bad61e8c, type: 2}
+    amount: 1
+  cost:
+  - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
+    amount: 4
+  - item: {fileID: 11400000, guid: b4d9fbbb5e531d447b1008d8e2539382, type: 2}
+    amount: 6
+  station: {fileID: 11400000, guid: 736aac87dede5ce418349970ca8d7d6c, type: 2}
+  stationLevel: 1
+  craftSeconds: 4
