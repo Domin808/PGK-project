@@ -110,5 +110,6 @@ InitTestScene*.unity*
 
 # Lokalna konfiguracja Claude Code
 /.claude/
+/.team/
 /CLAUDE.md
 /CLAUDE.local.md
