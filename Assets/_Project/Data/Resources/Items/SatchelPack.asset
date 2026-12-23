@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 
   displayName: "Torba z pos\u0142aniem"
   description: "Pozwala nie\u015B\u0107 znacznie wi\u0119cej surowc\xF3w."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 680754fbed3802e4da0cd7addb053120, type: 3}
   sortOrder: 70
   unique: 1
   carryBonus: 40

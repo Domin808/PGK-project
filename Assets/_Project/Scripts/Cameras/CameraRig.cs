@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -71,6 +72,9 @@ namespace PGK
 
         public Camera Camera => viewCamera;
 
+        /// <summary>Set by the UI. While it returns true, the mouse wheel does not zoom, so it can scroll a window. May be null.</summary>
+        public Func<bool> PointerOverUi { get; set; }
+
         /// <summary>
         /// Sets the object the camera returns to with the space bar and shows it at once, without a movement.
         /// </summary>
@@ -140,7 +144,8 @@ namespace PGK
 
         private void Zoom(float deltaTime)
         {
-            float scroll = zoomAction.ReadValue<Vector2>().y;
+            bool isPointerOverUi = PointerOverUi != null && PointerOverUi();
+            float scroll = isPointerOverUi ? 0f : zoomAction.ReadValue<Vector2>().y;
             targetDistance = CameraMath.ZoomedDistance(targetDistance, scroll, zoomStep, minDistance, maxDistance);
             distance = CameraMath.Smooth(distance, targetDistance, zoomSmoothTime, deltaTime);
         }
