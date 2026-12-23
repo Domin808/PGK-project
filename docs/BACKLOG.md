@@ -14,7 +14,7 @@ Co i po co, w jednym lub dwóch zdaniach.
 
 Zadanie może mieć kilka obszarów, np. `kod, UI, testy`.
 
-Główną scenę `Assets/_Project/Scenes/Island.unity` zmienia teraz: Domin808.
+Główną scenę `Assets/_Project/Scenes/Island.unity` zmienia teraz: nikt. Wpisz się tu, zanim zaczniesz ją zmieniać.
 
 ## Teraz: wspólna podstawa (wersja 0.1)
 
@@ -28,11 +28,11 @@ Gatunek, kamera, świat i technologia są opisane w GDD. Pytania, które nie blo
 ### T-002 Projekt Unity w repo
 Osoba: Domin808 | Obszar: wydanie | Stan: w testach | Zależy od: T-001
 Pusty projekt w głównym katalogu repo. Cały zespół używa tej samej wersji edytora: 6000.6.6f1.
-- [ ] `Assets/`, `Packages/` i `ProjectSettings/` są w głównym katalogu repo
+- [x] `Assets/`, `Packages/` i `ProjectSettings/` są w głównym katalogu repo
 - [ ] Projekt otwiera się bez błędów w konsoli u każdej z 3 osób
-- [ ] `Library/`, `Temp/` i `Logs/` nie są śledzone przez gita
-- [ ] Duże pliki binarne obsługuje Git LFS, ustawiony w `.gitattributes`
-- [ ] Przykładowy test EditMode przechodzi
+- [x] `Library/`, `Temp/` i `Logs/` nie są śledzone przez gita
+- [x] Duże pliki binarne obsługuje Git LFS, ustawiony w `.gitattributes`
+- [x] Przykładowy test EditMode przechodzi
 
 ### T-003 Plan pierwszej grywalnej wersji
 Osoba: Domin808 | Obszar: projekt | Stan: gotowe | Zależy od: T-001
@@ -43,59 +43,59 @@ Wspólna podstawa od plaży do ulepszonego budynku, a po niej kolejne funkcje po
 ### T-004 Szkielet kodu i dane gry
 Osoba: Domin808 | Obszar: kod, testy | Stan: gotowe | Zależy od: T-002
 Wspólne klasy, zdarzenia i pliki danych, na których stoją wszystkie funkcje.
-- [ ] Przedmioty, przepisy, budynki, miejsca zbierania i cele z GDD istnieją jako pliki danych
-- [ ] Nowy plik danych jest widoczny w grze bez zmiany kodu
-- [ ] Ekwipunek i zdrowie mają testy
+- [x] Przedmioty, przepisy, budynki, miejsca zbierania i cele z GDD istnieją jako pliki danych
+- [x] Nowy plik danych jest widoczny w grze bez zmiany kodu
+- [x] Ekwipunek i zdrowie mają testy
 
 ### T-005 Bohater i kamera
-Osoba: Domin808 | Obszar: grafika, kod, testy | Stan: w testach | Zależy od: T-002, T-004
+Osoba: Domin808 | Obszar: grafika, kod, testy | Stan: gotowe | Zależy od: T-002, T-004
 Rozbitek z karty postaci, którego zaznacza się i wysyła myszą, oraz kamera pod stałym kątem.
-- [ ] Bohatera da się rozpoznać jako postać z karty
-- [ ] LPM zaznacza bohatera, a PPM w teren wysyła go w to miejsce
-- [ ] Marsz, ścinanie, kopanie, zbieranie, łowienie i budowanie mają własne animacje
-- [ ] Kamera przesuwa się i przybliża, ale nie zmienia kąta
+- [x] Bohatera da się rozpoznać jako postać z karty
+- [x] LPM zaznacza bohatera, a PPM w teren wysyła go w to miejsce
+- [x] Marsz, ścinanie, kopanie, zbieranie, łowienie i budowanie mają własne animacje
+- [x] Kamera przesuwa się i przybliża, ale nie zmienia kąta
 
 ### T-006 Wyspa i dwa biomy
-Osoba: Domin808 | Obszar: grafika | Stan: w testach | Zależy od: T-004
+Osoba: Domin808 | Obszar: grafika | Stan: gotowe | Zależy od: T-004
 Wyspa z plażą, łąką, wzgórzami, urwiskami i górą, w połowie przedwiosenna, w połowie śnieżna.
-- [ ] Biomy da się odróżnić na pierwszy rzut oka
-- [ ] Z plaży startowej da się dojść do biomu śnieżnego
-- [ ] Bohater nie wchodzi do wody ani na urwiska
+- [x] Biomy da się odróżnić na pierwszy rzut oka
+- [x] Z plaży startowej da się dojść do biomu śnieżnego
+- [x] Bohater nie wchodzi do wody ani na urwiska
 
 ### T-007 Zbieranie surowców i skrzynia
-Osoba: Domin808 | Obszar: kod, grafika, testy | Stan: w testach | Zależy od: T-004
+Osoba: Domin808 | Obszar: kod, grafika, testy | Stan: gotowe | Zależy od: T-004
 Drewno, kamień, włókno, ryby i skrzynia z ekwipunkiem na plaży.
-- [ ] Skrzynia daje siekierę, starą wędkę i torbę z posłaniem
-- [ ] Drzewo daje 5 drewna, przewraca się i po czasie odrasta
-- [ ] Próba bez narzędzia mówi, czego brakuje
+- [x] Skrzynia daje siekierę, starą wędkę i torbę z posłaniem
+- [x] Drzewo daje 5 drewna, przewraca się i po czasie odrasta
+- [x] Próba bez narzędzia mówi, czego brakuje
 
 ### T-008 Narzędzia i wytwarzanie
-Osoba: Domin808 | Obszar: kod, grafika, UI, testy | Stan: w toku | Zależy od: T-004
+Osoba: Domin808 | Obszar: kod, grafika, UI, testy | Stan: gotowe | Zależy od: T-004
 Kilof, solidna wędka i solidna siekiera powstają w warsztacie.
-- [ ] Gracz przed wytworzeniem widzi koszt i to, czego brakuje
-- [ ] Kilof pozwala rozbijać skały
-- [ ] Narzędzie w użyciu widać w ręce bohatera
+- [x] Gracz przed wytworzeniem widzi koszt i to, czego brakuje
+- [x] Kilof pozwala rozbijać skały
+- [x] Narzędzie w użyciu widać w ręce bohatera
 
 ### T-009 Budowanie i ulepszanie
-Osoba: Domin808 | Obszar: kod, grafika, UI, testy | Stan: w toku | Zależy od: T-004
+Osoba: Domin808 | Obszar: kod, grafika, UI, testy | Stan: gotowe | Zależy od: T-004
 Warsztat z 2 poziomami i schronienie z 3 poziomami.
-- [ ] Gracz wybiera budynek, a PPM stawia go i wysyła bohatera do pracy
-- [ ] Każdy poziom budynku wygląda inaczej
-- [ ] Budynku nie da się postawić na wodzie, na urwisku ani na zajętym miejscu
+- [x] Gracz wybiera budynek, a PPM stawia go i wysyła bohatera do pracy
+- [x] Każdy poziom budynku wygląda inaczej
+- [x] Budynku nie da się postawić na wodzie, na urwisku ani na zajętym miejscu
 
 ### T-010 Interfejs gry
-Osoba: Domin808 | Obszar: UI | Stan: w toku | Zależy od: T-002, T-004
+Osoba: Domin808 | Obszar: UI | Stan: gotowe | Zależy od: T-002, T-004
 Pasek zdrowia, surowce, komunikaty, lista celów i pauza w jednym motywie.
-- [ ] Zdrowie i surowce są widoczne przez całą grę
-- [ ] Każda odmowa podaje powód
-- [ ] Kliknięcie w okno nie wydaje rozkazu bohaterowi
+- [x] Zdrowie i surowce są widoczne przez całą grę
+- [x] Każda odmowa podaje powód
+- [x] Kliknięcie w okno nie wydaje rozkazu bohaterowi
 
 ### T-011 Grywalna wersja 0.1
-Osoba: Domin808 | Obszar: kod, grafika, testy, wydanie | Stan: w toku | Zależy od: T-005, T-006, T-007, T-008, T-009, T-010
+Osoba: Domin808 | Obszar: kod, grafika, testy, wydanie | Stan: w testach | Zależy od: T-005, T-006, T-007, T-008, T-009, T-010
 Wszystko złożone w jednej scenie i zbudowane na Windows.
-- [ ] Da się przejść wszystkie cele od skrzyni do drewnianej chaty
-- [ ] Automatyczny test przechodzi tę samą drogę
-- [ ] Nowy surowiec, narzędzie, przepis i budynek z poziomami działają po dodaniu samych plików danych
+- [x] Da się przejść wszystkie cele od skrzyni do drewnianej chaty
+- [x] Automatyczny test przechodzi tę samą drogę
+- [x] Nowy surowiec, narzędzie, przepis i budynek z poziomami działają po dodaniu samych plików danych
 - [ ] Wersja na Windows uruchamia się i działa bez edytora
 
 ## Następne: trzy części do podziału

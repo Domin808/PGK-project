@@ -2,7 +2,7 @@
 
 Co nowego pojawia się w kolejnych wersjach gry, od najnowszej.
 
-## 0.1.0
+## 0.1.0 (2026-12-23)
 
 Pierwsza grywalna wersja. Budzisz się jako rozbitek na plaży i krok po kroku budujesz pierwszy dom.
 
