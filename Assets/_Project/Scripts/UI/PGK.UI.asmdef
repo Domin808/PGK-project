@@ -1,0 +1,17 @@
+{
+    "name": "PGK.UI",
+    "rootNamespace": "PGK.UI",
+    "references": [
+        "PGK.Game",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
