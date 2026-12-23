@@ -35,7 +35,7 @@ def ring():
 
 # name: (function, triangle budget)
 MODELS = {
-    "Particle_WoodChip": (lambda: [board((1.0, 0.42, 0.16), "wood_cut", 0.0, taper=(0.35, 0.7))], 12),
+    "Particle_WoodChip": (lambda: [board((1.0, 0.42, 0.16), "wood", 0.0, taper=(0.35, 0.7))], 12),
     "Particle_BarkChip": (lambda: [board((0.8, 0.50, 0.20), "bark", 0.0, taper=(0.5, 0.8))], 12),
     "Particle_StoneChip": (lambda: [centred(rock((0.9, 0.8, 0.7), 41, cuts=5, bevel=0.0))], 60),
     "Particle_RustChip": (lambda: [centred(rock((0.9, 0.7, 0.7), 44, cuts=5, bevel=0.0, color="boot"))], 60),

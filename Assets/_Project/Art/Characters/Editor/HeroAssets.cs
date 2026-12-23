@@ -22,6 +22,7 @@ namespace PGK.EditorTools
 
         const float BlendSeconds = 0.12f;
         const float OrderMarkerSeconds = 0.8f;
+        const float MarkerSpread = 1.8f; // margin around the picture, so it can bend on slopes; see GroundMarker.shader
 
         // The position in the list is the value of the Activity parameter. The first two ignore WorkSpeed.
         static readonly string[] Clips = { "Idle", "Walk", "Chop", "Mine", "Gather", "Fish", "Build" };
@@ -234,7 +235,7 @@ namespace PGK.EditorTools
                     picture.SetParent(root.transform, false);
                 }
                 picture.SetLocalPositionAndRotation(new Vector3(0, 0.03f, 0), Quaternion.Euler(90, 0, 0));
-                picture.localScale = new Vector3(2, 2, 1); // the picture covers 2 x 2 m
+                picture.localScale = new Vector3(2 * MarkerSpread, 2 * MarkerSpread, 1); // the picture covers 2 x 2 m
                 picture.GetComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
                 SetUp(picture.GetComponent<MeshRenderer>(), material);
             });
@@ -257,7 +258,7 @@ namespace PGK.EditorTools
                 main.loop = false;
                 main.playOnAwake = true;
                 main.startSpeed = 0;
-                main.startSize = 2.4f;
+                main.startSize = 2.4f * MarkerSpread;
                 main.startRotation = Mathf.PI / 4; // the arrows point along the edges of the player's screen
                 main.maxParticles = 1;
                 main.stopAction = ParticleSystemStopAction.Destroy;
@@ -284,6 +285,7 @@ namespace PGK.EditorTools
 
                 var renderer = root.GetComponent<ParticleSystemRenderer>();
                 renderer.renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+                renderer.maxParticleSize = 2; // never made smaller when the camera is close
                 SetUp(renderer, material);
             });
         }
@@ -292,6 +294,7 @@ namespace PGK.EditorTools
         {
             var material = MaterialAt(MarkerFolder + "M_Marker" + name + ".mat", "PGK/Ground Marker");
             material.SetTexture("_BaseMap", Load<Texture2D>(MarkerFolder + "Marker_" + name + ".png"));
+            material.SetFloat("_Spread", MarkerSpread);
             return material;
         }
 

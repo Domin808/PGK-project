@@ -88,7 +88,7 @@ def tree_spring_a():
     """
     boughs = [(0.50, 20, 1.50, 1.05, 0.135, 14), (0.55, 145, 1.55, 1.15, 0.135, -16), (0.61, 262, 1.45, 1.10, 0.125, 12),
               (0.70, 85, 1.25, 1.15, 0.115, -12), (0.76, 325, 1.20, 1.15, 0.105, 14), (0.82, 205, 1.05, 1.10, 0.10, 10)]
-    return spring_tree([(0, 0, -0.10), (0.05, 0.02, 0.9), (-0.08, 0.05, 1.9), (0.04, -0.04, 3.0), (0.10, 0, 4.2)],
+    return spring_tree([(0, 0, -0.10), (0.05, 0.02, 0.9), (-0.08, 0.05, 1.9), (0.04, -0.04, 3.1), (0.10, 0, 4.42)],
                        [0.34, 0.27, 0.23, 0.17, 0.09], boughs, 0.42, 11)
 
 
@@ -237,7 +237,7 @@ def grass_tuft():
                            ("thatch", "grass_dry", "thatch", "wood_light")[k % 4], droop=0.16 + 0.20 * k / 16))
     for k in range(5):
         a = 0.6 + k * TAU / 5
-        foot, top = around(a, 0.05, 0.2), around(a + 0.3, 0.16 + 0.09 * (k % 2), 0.98 - 0.06 * k)
+        foot, top = around(a, 0.05, 0.2), around(a + 0.3, 0.16 + 0.09 * (k % 2), 0.80 - 0.05 * k)
         pieces.append(limb([foot, top], [0.025, 0.025], "wood_light", 3, 2, tip=False))
         pieces.append(puff(top, (0.085, 0.085, 0.19), "thatch" if k % 2 else "wood_light", rows=5, columns=6, axis=top - foot))
     return pieces
