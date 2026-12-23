@@ -23,6 +23,9 @@ namespace PGK
         private const float HitHeight = 1f;
         private const float HeroHalfWidth = 0.3f;
 
+        // How many times longer than the search radius the way to the next node can be.
+        private const float LongestDetour = 2f;
+
         private static readonly List<ResourceNode> nodes = new();
 
         [SerializeField] private ResourceNodeDefinition definition;
@@ -146,23 +149,27 @@ namespace PGK
             return IsAvailable;
         }
 
-        /// <summary>The nearest available node of the same kind around this one, or null.</summary>
+        /// <summary>
+        /// The available node of the same kind around this one with the shortest way to walk, or null.
+        /// Nodes behind a cliff or a long way round do not count.
+        /// </summary>
         public IInteractable FindNext(Hero hero)
         {
             ResourceNode nearest = null;
-            float nearestDistance = searchRadius * searchRadius;
+            float shortestWay = searchRadius * LongestDetour;
             foreach (ResourceNode node in nodes)
             {
-                if (node == this || node.definition != definition || !node.IsAvailable)
+                if (node == this || node.definition != definition || !node.IsAvailable
+                    || (node.Position - Position).sqrMagnitude > searchRadius * searchRadius)
                 {
                     continue;
                 }
 
-                float distance = (node.Position - Position).sqrMagnitude;
-                if (distance <= nearestDistance)
+                float way = hero.WalkingDistanceTo(node);
+                if (way <= shortestWay)
                 {
                     nearest = node;
-                    nearestDistance = distance;
+                    shortestWay = way;
                 }
             }
 
