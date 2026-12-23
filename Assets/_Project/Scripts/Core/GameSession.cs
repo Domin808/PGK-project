@@ -25,6 +25,9 @@ namespace PGK
         /// <summary>The only hero in the scene.</summary>
         public Hero Hero { get; private set; }
 
+        /// <summary>The camera of the player, or null in a scene without one.</summary>
+        public CameraRig CameraRig { get; private set; }
+
         public GameCatalog Catalog { get; private set; }
         public BuildingRegistry Buildings { get; private set; }
         public ObjectiveTracker Objectives { get; private set; }
@@ -36,6 +39,7 @@ namespace PGK
         {
             Catalog = GameCatalog.Load();
             Buildings = new BuildingRegistry();
+            CameraRig = FindAnyObjectByType<CameraRig>();
             Hero = FindAnyObjectByType<Hero>();
             if (Hero == null)
             {
@@ -44,6 +48,15 @@ namespace PGK
             }
 
             Objectives = new ObjectiveTracker(Catalog.Objectives, Hero.Inventory, Buildings);
+        }
+
+        // The camera sets itself up in Awake, so it can be used only now.
+        private void Start()
+        {
+            if (CameraRig != null && Hero != null)
+            {
+                CameraRig.SetFocus(Hero.transform);
+            }
         }
 
         private void OnDestroy()
