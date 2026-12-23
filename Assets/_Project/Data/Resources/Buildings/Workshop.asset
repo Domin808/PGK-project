@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff965c16a6749e49a6e2c797edb2a33, type: 3}
+  m_Name: Workshop
+  m_EditorClassIdentifier: PGK.Game::PGK.BuildingDefinition
+  id: 
+  displayName: Warsztat
+  description: "Miejsce do wytwarzania narz\u0119dzi."
+  icon: {fileID: 0}
+  sortOrder: 10
+  levels:
+  - displayName: Podstawowy warsztat
+    description: "St\xF3\u0142 pod prostym zadaszeniem. Wystarczy na pierwsze narz\u0119dzia."
+    cost:
+    - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
+      amount: 10
+    buildSeconds: 6
+    visualPrefab: {fileID: 0}
+    healPerSecond: 0
+    healRadius: 0
+  - displayName: Ulepszony warsztat
+    description: "Solidna wiata z imad\u0142em. Pozwala wytwarza\u0107 lepsze narz\u0119dzia."
+    cost:
+    - item: {fileID: 11400000, guid: 6ccad9b92d607b54984bcc466b879789, type: 2}
+      amount: 20
+    - item: {fileID: 11400000, guid: 19dcb8a2f58a264419c266a1e5e3187f, type: 2}
+      amount: 15
+    buildSeconds: 10
+    visualPrefab: {fileID: 0}
+    healPerSecond: 0
+    healRadius: 0
+  footprint: {x: 4, y: 3}
+  sitePrefab: {fileID: 0}

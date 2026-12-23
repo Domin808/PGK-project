@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de7f8a35c9225b14b89a08e932975915, type: 3}
+  m_Name: BuildWorkshop
+  m_EditorClassIdentifier: PGK.Game::PGK.ObjectiveDefinition
+  id: 
+  displayName: Postaw podstawowy warsztat
+  description: "W warsztacie powstaj\u0105 narz\u0119dzia."
+  icon: {fileID: 0}
+  sortOrder: 30
+  kind: 1
+  item: {fileID: 0}
+  building: {fileID: 11400000, guid: 736aac87dede5ce418349970ca8d7d6c, type: 2}
+  target: 1

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a7a720e741ac74aaec0aa2b80c24d5, type: 3}
+  m_Name: FishingSpot
+  m_EditorClassIdentifier: PGK.Game::PGK.ResourceNodeDefinition
+  id: 
+  displayName: "\u0141owisko"
+  description: "Ryby podp\u0142ywaj\u0105 tu pod sam brzeg."
+  icon: {fileID: 0}
+  sortOrder: 60
+  item: {fileID: 11400000, guid: e36de3a6c34a3bf41a9aede1102d5bbb, type: 2}
+  requiredTool: {fileID: 11400000, guid: cc6be90bd5266cc4ca4ae7cafa050b21, type: 2}
+  activity: 5
+  totalAmount: 0
+  amountPerCycle: 1
+  secondsPerCycle: 6
+  respawnSeconds: 0
+  interactionRange: 4
+  blocksPath: 0
+  fallsWhenDepleted: 0
+  visualPrefabs: []
+  depletedPrefab: {fileID: 0}
+  hitEffectPrefab: {fileID: 0}
+  zone: 1
+  springCount: 6
+  snowCount: 4
