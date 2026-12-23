@@ -47,28 +47,30 @@ def bough(start, angle, reach, rise, thickness, bend=0.0, color="bark"):
     start = np.asarray(start, dtype=float)
     middle = start + around(angle, reach * 0.55, rise * 0.30)
     end = start + around(angle + bend, reach, rise)
-    return limb([start, middle, end], [thickness, thickness * 0.80, thickness * 0.48], color, columns=6, rows=4), end
+    return limb([start, middle, end], [thickness, thickness * 0.80, thickness * 0.48], color, columns=5, rows=4, tip=False), end
 
 
 def spring_tree(trunk, thickness, boughs, top, seed):
     """trunk: line of points. boughs: (share of the trunk, angle in degrees, reach, rise, thickness, bend).
 
-    Every bough ends with a tuft of three unequal buds, so the crown stays airy. top: size of the highest tuft.
+    Every bough ends with a small cloud of young leaves, so the crown stays airy. top: size of the highest cloud.
     """
     random = np.random.default_rng(seed)
     trunk = np.array(trunk, dtype=float)
-    pieces = [limb(trunk, thickness, "bark", columns=8, rows=7)] + roots(4, thickness[1] * 1.15, thickness[1] * 2.3)
+    pieces = [limb(trunk, thickness, "bark", columns=7, rows=5)] + roots(4, thickness[1] * 1.15, thickness[1] * 2.3)
 
-    def tuft(end, angle, size, twig):
-        """Buds share the end of the branch. The lowest one is darker, which gives the crown some depth."""
-        pieces.append(puff(end + around(angle, 0.03, size * 0.45), (size, size, size * 0.80), "bud", 5, 7, 0.05, len(pieces)))
-        side = angle + (1.5 if len(pieces) % 2 else -1.5)
-        out = end + around(side, size * 1.12, size * 0.02)
-        pieces.append(puff(out, (size * 0.66,) * 2 + (size * 0.54,), "grass", 5, 7, 0.05, len(pieces)))
-        if twig:      # bare twig with a single small bud on its way up
-            far = end + around(angle - 0.55 * np.sign(side - angle), size * 2.0, size * 1.15)
-            pieces.append(limb([end - around(angle, 0.12, 0.1), far], [0.055, 0.035], "bark", 4, 2, tip=False))
-            pieces.append(puff(far, 0.15, "bud", 4, 6, seed=len(pieces)))
+    def cloud(center, radii, rows, columns, light="bud"):
+        """Uneven ball of leaves, dark below and light on top, which gives the crown depth in any light."""
+        leaves = puff(center, radii, "bud", rows, columns, 0.16, len(pieces) + seed)
+        leaves.color = ["grass_dark"] + ["grass"] * (rows - 4) + [light] * 2
+        pieces.append(leaves)
+
+    def tuft(end, angle, size, is_big):
+        cloud(end + around(angle, 0.04, size * 0.30), (size * 1.18, size * 1.18, size * 0.88), 6, 9)
+        side = angle + (1.9 if len(pieces) % 2 else -1.9)
+        cloud(end + around(side, size * 0.98, -size * 0.12), (size * 0.80, size * 0.80, size * 0.60), 5, 7, "grass")
+        if is_big:
+            cloud(end + around(side + 2.6, size * 0.92, size * 0.10), (size * 0.58, size * 0.58, size * 0.46), 5, 6)
 
     for k, (share, angle, reach, rise, width, bend) in enumerate(boughs):
         at = share * (len(trunk) - 1)
@@ -76,7 +78,7 @@ def spring_tree(trunk, thickness, boughs, top, seed):
         start = trunk[i] + (trunk[i + 1] - trunk[i]) * (at - i)
         piece, end = bough(start, np.radians(angle), reach, rise, width, np.radians(bend))
         pieces.append(piece)
-        tuft(end, np.radians(angle + bend), 0.33 * random.uniform(0.9, 1.12), k % 3 != 2)
+        tuft(end, np.radians(angle + bend), 0.33 * random.uniform(0.9, 1.12), k == 0)
     tuft(trunk[-1], 0.8, top, True)
     return pieces
 
@@ -86,19 +88,19 @@ def tree_spring_a():
 
     The lowest branch starts 2 m above the ground, so the crown does not cover the person cutting the tree.
     """
-    boughs = [(0.50, 20, 1.50, 1.05, 0.135, 14), (0.55, 145, 1.55, 1.15, 0.135, -16), (0.61, 262, 1.45, 1.10, 0.125, 12),
+    boughs = [(0.50, 20, 1.78, 1.05, 0.135, 14), (0.55, 145, 1.88, 1.15, 0.135, -16), (0.61, 262, 1.50, 1.10, 0.125, 12),
               (0.70, 85, 1.25, 1.15, 0.115, -12), (0.76, 325, 1.20, 1.15, 0.105, 14), (0.82, 205, 1.05, 1.10, 0.10, 10)]
-    return spring_tree([(0, 0, -0.10), (0.05, 0.02, 0.9), (-0.08, 0.05, 1.9), (0.04, -0.04, 3.1), (0.10, 0, 4.42)],
+    return spring_tree([(0, 0, -0.10), (0.05, 0.02, 0.9), (-0.08, 0.05, 1.9), (0.04, -0.04, 3.1), (0.10, 0, 4.51)],
                        [0.34, 0.27, 0.23, 0.17, 0.09], boughs, 0.42, 11)
 
 
 def tree_spring_b():
     """Taller and narrower, with branches that climb steeply out of the last patch of snow."""
-    boughs = [(0.44, 62, 0.95, 1.45, 0.13, 10), (0.50, 238, 1.00, 1.50, 0.13, -12), (0.59, 335, 0.92, 1.40, 0.115, 12),
+    boughs = [(0.44, 62, 1.10, 1.45, 0.13, 10), (0.50, 238, 1.20, 1.50, 0.13, -12), (0.59, 335, 1.05, 1.40, 0.115, 12),
               (0.66, 145, 0.86, 1.40, 0.105, -12), (0.78, 20, 0.64, 1.05, 0.09, 10)]
-    return spring_tree([(0, 0, -0.10), (-0.10, 0.03, 1.1), (0.06, -0.04, 2.3), (-0.04, 0.05, 3.6), (0.06, 0, 5.1)],
+    return spring_tree([(0, 0, -0.10), (-0.10, 0.03, 1.1), (0.06, -0.04, 2.3), (-0.04, 0.05, 3.6), (0.06, 0, 5.22)],
                        [0.31, 0.24, 0.20, 0.15, 0.08], boughs, 0.38, 47) + [
-        puff((0.22, -0.16, 0.0), (0.66, 0.50, 0.12), "melt_snow", 5, 11, lumps=0.10, seed=8, floor=-0.03)]
+        puff((0.16, -0.10, -0.01), (0.70, 0.52, 0.075), "melt_snow", 5, 12, lumps=0.20, seed=8, floor=-0.03)]
 
 
 # --- snowy spruces -----------------------------------------------------------------------------------
@@ -143,7 +145,8 @@ def skirt(low, high, radius, lobes, turn, center, color="spruce", snow=0.86, lea
     rows.append(body.grid[4] + direction * thick * 0.5 + [0, 0, thick * 0.8])
     if closed_top:
         rows.append(np.broadcast_to(rows[-1].mean(axis=0) + [0, 0, 0.16 * height], (columns, 3)))
-    return [body, Part("snow", np.array(rows), color="snow")]
+    # The shaded hem separates the storeys, also where white lies on white.
+    return [body, Part("snow", np.array(rows), color=["snow_shade", "snow_shade"] + ["melt_snow"] * (len(rows) - 3))]
 
 
 def spruce(storeys, trunk_top, seed, drift):
@@ -272,7 +275,10 @@ def fishing_spot():
 
 
 def deco_bush():
-    """Bare shrub waking up after winter: arched twigs with buds over a mossy mound."""
+    """Bare shrub waking up after winter: arched twigs over a mossy mound.
+
+    Its buds are darker than the leaves of trees, because a bush cannot be gathered.
+    """
     random = np.random.default_rng(12)
     pieces = [puff((0, 0, 0.02), (0.46, 0.42, 0.26), "grass_dark", rows=6, columns=11, lumps=0.10, seed=61, floor=-0.04)]
     for k in range(10):
@@ -281,13 +287,13 @@ def deco_bush():
         top = 0.88 - 0.62 * (k / 10) + random.uniform(-0.05, 0.05)
         line = [around(a, reach * 0.15, 0.10), around(a, reach * 0.55, top * 0.72), around(a + 0.15, reach, top)]
         pieces.append(limb(line, [0.045, 0.035, 0.022], "bark", 4, 3, tip=False))
-        pieces.append(puff(line[2], (0.13, 0.13, 0.11), "bud", rows=4, columns=6, seed=k))
-        pieces.append(puff(line[1] + around(a + 1.6, 0.06, 0.03), 0.085, "grass" if k % 2 else "bud", rows=4, columns=5, seed=k + 20))
+        pieces.append(puff(line[2], (0.15, 0.15, 0.11), "grass", rows=4, columns=6, seed=k))
+        pieces.append(puff(line[1] + around(a + 1.6, 0.06, 0.03), 0.10, "grass_dark" if k % 2 else "grass", rows=4, columns=5, seed=k + 20))
     return pieces
 
 
 def deco_flowers():
-    """Snowdrops, the first flowers of the year."""
+    """Snowdrops, the first flowers of the year: a clump of leaves with a few small bells, so they stay in the background."""
     random = np.random.default_rng(3)
     pieces = []
     for k in range(7):
@@ -296,18 +302,22 @@ def deco_flowers():
         h = random.uniform(0.27, 0.40)
         side = around(a + 0.5, 0.10)
         pieces.append(limb([(x, y, -0.02), (x, y, h * 0.8), np.array([x, y, h]) + side * 0.6], [0.022, 0.018, 0.016], "grass_dark", 4, 3, tip=False))
-        bell = np.array([x, y, h - 0.055]) + side
-        pieces.append(lathe([(0.0, 0.085), (0.055, 0.05), (0.085, -0.03), (0.055, -0.075), (0.0, -0.05)], "melt_snow", 6, bell))
+        bell = np.array([x, y, h - 0.045]) + side
+        pieces.append(lathe([(0.0, 0.065), (0.040, 0.04), (0.062, -0.025), (0.040, -0.055), (0.0, -0.04)], "melt_snow", 6, bell))
         for s in (-1, 1):
-            tip = np.array([x, y, 0]) + around(a + s * 1.3, 0.17, h * 0.55)
-            pieces.append(leaf((x, y, -0.02), tip, 0.07, "grass_dark", droop=0.05, rows=4))
+            tip = np.array([x, y, 0]) + around(a + s * 1.3, 0.22, h * 0.70)
+            pieces.append(leaf((x, y, -0.02), tip, 0.11, "grass_dark" if s > 0 else "grass", droop=0.06, rows=4))
     return pieces
 
 
 def deco_snow_pile():
-    return [puff((0, 0, 0.05), (0.85, 0.62, 0.42), "snow", 9, 14, lumps=0.06, seed=2, floor=-0.05),
-            puff((0.62, 0.22, 0.0), (0.52, 0.42, 0.26), "snow", 7, 11, lumps=0.05, seed=5, floor=-0.05),
-            puff((-0.50, -0.34, 0.0), (0.46, 0.34, 0.20), "snow_shade", 7, 10, lumps=0.05, seed=9, floor=-0.05)]
+    def drift(center, radii, rows, columns, seed):
+        part = puff(center, radii, "snow", rows, columns, lumps=0.18, seed=seed, floor=-0.05)
+        part.color = ["snow_shade"] * (rows // 2) + ["melt_snow"] * (rows - 1 - rows // 2)
+        return part
+
+    return [drift((0, 0, 0.0), (0.88, 0.64, 0.30), 9, 14, 2), drift((0.62, 0.24, -0.03), (0.52, 0.42, 0.19), 7, 11, 5),
+            drift((-0.54, -0.34, -0.03), (0.50, 0.36, 0.15), 7, 10, 9)]
 
 
 def deco_ice():

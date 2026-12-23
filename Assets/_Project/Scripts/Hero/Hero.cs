@@ -144,6 +144,32 @@ namespace PGK
             return true;
         }
 
+        /// <summary>
+        /// Length of the way to the place where the hero can use the target, or infinity when there is none.
+        /// In a scene without a NavMesh it is the straight line.
+        /// </summary>
+        public float WalkingDistanceTo(IInteractable candidate)
+        {
+            if (!CanWalk())
+            {
+                return Vector3.Distance(transform.position, candidate.Position);
+            }
+
+            if (!TryFindPath(candidate.Position, candidate.InteractionRange))
+            {
+                return float.PositiveInfinity;
+            }
+
+            float length = 0f;
+            Vector3[] corners = path.corners;
+            for (int i = 1; i < corners.Length; i++)
+            {
+                length += Vector3.Distance(corners[i - 1], corners[i]);
+            }
+
+            return length;
+        }
+
         /// <summary>Drops the current order. An unfinished work cycle is lost.</summary>
         public void Stop()
         {

@@ -14,7 +14,8 @@ class Part:
     def __init__(self, name, grid, closed=True, weights="Root", texture=None, color=None):
         """closed: the last column joins the first one. A row whose points all coincide becomes one vertex.
 
-        texture: name of the area in a painted texture atlas. color: name of a flat palette colour.
+        texture: name of the area in a painted texture atlas. color: name of a flat palette colour,
+        or a list with one name for every band between two rows, from the first row up.
         """
         self.name = name
         self.grid = np.asarray(grid, dtype=np.float64)
@@ -208,12 +209,12 @@ def build(name, parts, material=None, areas=None):
         spans = columns if part.closed else columns - 1
         if areas:
             u0, v0, u1, v1 = areas[part.texture]
-        else:
-            u0, v0 = u1, v1 = palette.uv(part.color)
         def corner(r, c):
             return u0 + (u1 - u0) * c / spans, v0 + (v1 - v0) * v[r]
         flip = faces_inward(part)
         for r in range(rows - 1):
+            if not areas:
+                u0, v0 = u1, v1 = palette.uv(part.color if isinstance(part.color, str) else part.color[r])
             for c in range(spans):
                 d = (c + 1) % columns
                 quad = [(index[r, c], corner(r, c)), (index[r, d], corner(r, c + 1)),

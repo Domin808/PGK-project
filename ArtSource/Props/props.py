@@ -138,9 +138,9 @@ def shipwreck_hull():
     turn = tilt((0, 1, 0), -3) @ tilt((1, 0, 0), 13)
     for piece in pieces:
         piece.moved(turn, (0, 0, -0.42))
-    pieces.append(puff((0.4, -1.35, -0.05), (2.5, 0.90, 0.26), "sand", 6, 14, lumps=0.07, seed=5, floor=-0.10))
-    pieces.append(puff((2.9, 0.15, -0.05), (1.35, 1.05, 0.32), "sand", 6, 12, lumps=0.07, seed=7, floor=-0.10))
-    pieces.append(puff((-1.7, 0.9, -0.05), (1.4, 0.9, 0.20), "sand", 6, 11, lumps=0.07, seed=6, floor=-0.10))
+    pieces.append(puff((0.4, -1.35, -0.05), (2.5, 1.00, 0.14), "sand", 6, 14, lumps=0.13, seed=5, floor=-0.10))
+    pieces.append(puff((2.9, 0.15, -0.05), (1.40, 1.15, 0.14), "sand", 6, 13, lumps=0.13, seed=7, floor=-0.10))
+    pieces.append(puff((-1.7, 0.9, -0.05), (1.5, 1.0, 0.12), "sand", 6, 12, lumps=0.13, seed=6, floor=-0.10))
     front = tilt((0, 0, 1), -90)      # the bow points forward
     return [piece.moved(front) for piece in pieces]
 
@@ -180,7 +180,7 @@ def shipwreck_debris():
     a = np.linspace(0, 2 * TAU, 18)
     coil = np.stack([0.95 + np.cos(a) * (0.27 - 0.02 * a / TAU), -0.05 + np.sin(a) * (0.27 - 0.02 * a / TAU), 0.05 + 0.055 * a / TAU], axis=1)
     pieces.append(limb(coil, [0.05, 0.05], "rope", 4, 22, foot=True))
-    pieces.append(puff((-0.05, 0.75, -0.06), (1.05, 0.45, 0.20), "sand", 5, 11, lumps=0.06, seed=3, floor=-0.08))
+    pieces.append(puff((-0.05, 0.75, -0.06), (1.05, 0.55, 0.14), "sand", 5, 11, lumps=0.13, seed=3, floor=-0.08))
     return pieces
 
 

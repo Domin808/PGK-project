@@ -80,8 +80,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8405273984987170292, guid: b44e4deab8b5aac40be833133fc58fbc, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8405273984987170292, guid: b44e4deab8b5aac40be833133fc58fbc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6107325217727411926, guid: b44e4deab8b5aac40be833133fc58fbc, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b44e4deab8b5aac40be833133fc58fbc, type: 3}
       propertyPath: m_Name

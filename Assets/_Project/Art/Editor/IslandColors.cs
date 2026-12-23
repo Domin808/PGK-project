@@ -24,6 +24,7 @@ namespace PGK.EditorTools
             StoneToDark,
             IceToDeep,
             MeltSnowToShade,
+            LightStoneToStone,
         }
 
         // Column and row of each colour in Art/Shared/Palette.png, counted from the top left corner.
@@ -40,6 +41,7 @@ namespace PGK.EditorTools
         private static readonly Vector2Int FrozenSoil = new(6, 3);
         private static readonly Vector2Int Sand = new(0, 4);
         private static readonly Vector2Int WetSand = new(1, 4);
+        private static readonly Vector2Int LightStone = new(0, 6);
         private static readonly Vector2Int Stone = new(1, 6);
         private static readonly Vector2Int DarkStone = new(2, 6);
         private static readonly Vector2Int Moss = new(3, 6);
@@ -49,6 +51,7 @@ namespace PGK.EditorTools
         {
             (Grass, DryGrass), (Grass, DarkGrass), (Sand, WetSand), (Path, Sand), (Soil, Grass), (Snow, SnowShade),
             (SnowShade, FrozenSoil), (Cliff, Moss), (Stone, DarkStone), (Ice, DeepIce), (MeltSnow, SnowShade),
+            (LightStone, Stone),
         };
 
         private const string PaletteImagePath = StaticModels.ArtFolder + "Shared/Palette.png";
@@ -72,6 +75,13 @@ namespace PGK.EditorTools
 
         public static Vector2 IceCrackUv => Uv(Blend.SnowToShade, 0.1f);
 
+        /// <summary>Colour of the edge on top of a cliff: light among grass, dark on snow.</summary>
+        public static Vector2 RimUv(bool isSnow) => Uv(Blend.LightStoneToStone, isSnow ? 1f : 0.3f);
+
+        /// <summary>True for ground too steep to walk on.</summary>
+        public static bool IsRock(IslandTerrain.Triangle triangle) =>
+            triangle.Center.y > 0.05f && triangle.Slope > RockSlope && triangle.Rise > LowestRock;
+
         /// <summary>Position of the triangle's colour in the texture.</summary>
         public Vector2 PickUv(IslandTerrain.Triangle triangle)
         {
@@ -81,25 +91,27 @@ namespace PGK.EditorTools
 
             float random = shape.Hash(Mathf.RoundToInt(100f * center.x), Mathf.RoundToInt(100f * center.z), 20);
             bool isSnow = shape.Layout.BiomeAt(center) == Biome.Snow;
-            if (center.y > 0.05f && triangle.Slope > RockSlope && triangle.Rise > LowestRock)
-                return isSnow ? Uv(Blend.StoneToDark, 0.25f + 0.6f * random) : Uv(Blend.CliffToMoss, 0.3f * random);
+            if (IsRock(triangle))
+                return isSnow ? Uv(Blend.StoneToDark, 0.35f + 0.3f * random) : Uv(Blend.CliffToMoss, 0.06f + 0.12f * random);
 
             if (point.lake > -0.1f && triangle.Slope < 10f)
                 return PickIce(position, random);
-            if (point.trail > 0.35f + 0.3f * random)
-                return Uv(Blend.PathToSand, 0.3f + 0.35f * random);
+            if (point.trail > 0.46f + 0.08f * random)
+                return Uv(Blend.PathToSand, 0.38f + 0.16f * random);
 
             return isSnow || point.isAboveBorderCliff ? PickSnow(position, random) : PickSpring(position, center.y, random);
         }
 
+        // Patches change slowly from one shade to the next, and the random part is small. Triangles that differ too much
+        // from their neighbours turn the ground into camouflage, in which the hero and plants get lost.
         private Vector2 PickSpring(Vector2 position, float height, float random)
         {
             if (point.coast < 0f)
                 return Uv(Blend.SandToWet, Mathf.Clamp01(0.55f - 0.1f * point.coast));
             if (IsWet())
-                return Uv(Blend.SandToWet, 0.7f + 0.25f * random);
+                return Uv(Blend.SandToWet, 0.72f + 0.12f * random);
             if (point.beachEdge < 0f && !point.isRockyCoast)
-                return Uv(Blend.SandToWet, 0.16f * random);
+                return Uv(Blend.SandToWet, 0.09f * random);
 
             float patches = shape.Noise(position, 16f, 21) + 0.3f * shape.Noise(position, 6f, 22);
             float thaw = shape.Noise(position, 10f, 23) + 0.2f * shape.Noise(position, 4f, 24);
@@ -107,17 +119,18 @@ namespace PGK.EditorTools
             float nearSnow = Mathf.InverseLerp(9f, 0f, DistanceToSnow(position));
             float cold = Mathf.Clamp(0.09f * (height - 4.5f), 0f, 0.3f) + 0.45f * nearSnow;
             if (cold > 0f && thaw + cold > 0.62f && point.beachEdge > 6f)
-                return Uv(Blend.MeltSnowToShade, 0.5f * random);
+                return Uv(Blend.MeltSnowToShade, 0.1f + 0.25f * random);
             if (point.rim < 1f)
-                return Uv(Blend.GrassToDry, 0.85f + 0.15f * random);
-            if (thaw < -0.8f)
-                return Uv(Blend.SoilToGrass, 0.45f + 0.4f * random);
-            if (patches > 0.42f)
-                return Uv(Blend.GrassToDry, 0.55f + 0.35f * random);
-            if (patches < -0.55f)
-                return Uv(Blend.GrassToDark, 0.18f + 0.22f * random);
+                return Uv(Blend.GrassToDry, 0.7f + 0.1f * random);
 
-            return Uv(Blend.GrassToDry, 0.05f + 0.25f * random);
+            float soil = Mathf.InverseLerp(-0.6f, -1f, thaw);
+            if (soil > 0f)
+                return Uv(Blend.SoilToGrass, 1f - 0.5f * soil + 0.08f * (random - 0.5f));
+
+            // From dark grass (below zero) through fresh grass to dry grass.
+            float dryness = patches > 0f ? 0.75f * Mathf.InverseLerp(0.05f, 0.75f, patches) : -0.4f * Mathf.InverseLerp(-0.2f, -0.85f, patches);
+            dryness += 0.1f * random;
+            return dryness > 0f ? Uv(Blend.GrassToDry, dryness) : Uv(Blend.GrassToDark, -dryness);
         }
 
         private Vector2 PickSnow(Vector2 position, float random)
@@ -126,17 +139,16 @@ namespace PGK.EditorTools
                 return Uv(Blend.ShadeToFrozenSoil, Mathf.Clamp01(0.5f - 0.1f * point.coast));
             // Lighter than rock, because the hero can walk here.
             if (IsWet())
-                return Uv(Blend.ShadeToFrozenSoil, 0.28f + 0.17f * random);
+                return Uv(Blend.ShadeToFrozenSoil, 0.3f + 0.1f * random);
 
             float drifts = shape.Noise(position, 14f, 25) + 0.35f * shape.Noise(position, 4f, 26);
             float thaw = shape.Noise(position, 6f, 27);
             bool isNearSpring = shape.Layout.BiomeAt(new Vector3(position.x, 0f, position.y - 4f)) == Biome.Spring;
             if (point.rim > 1.5f && isNearSpring && thaw > 0.25f)
-                return Uv(Blend.ShadeToFrozenSoil, 0.05f + 0.2f * random);
-            if (point.rim > 1f && drifts > 0.45f)
-                return Uv(Blend.SnowToShade, 0.45f + 0.3f * random);
+                return Uv(Blend.ShadeToFrozenSoil, 0.05f + 0.1f * random);
 
-            return Uv(Blend.SnowToShade, 0.18f + 0.27f * random);
+            float shade = point.rim > 1f ? 0.4f * Mathf.InverseLerp(0f, 0.8f, drifts) : 0f;
+            return Uv(Blend.SnowToShade, 0.2f + shade + 0.12f * random);
         }
 
         private bool IsWet() => point.wetEdge < 0f || point.coast < 1f;
