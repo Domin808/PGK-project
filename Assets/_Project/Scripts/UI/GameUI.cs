@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace PGK.UI
@@ -6,12 +7,18 @@ namespace PGK.UI
     /// <summary>
     /// The whole interface of the game. Owns the places on the screen that the HUD, windows and menus are added to.
     /// The places are ready before OnEnable of ordinary scripts. Empty ones never catch clicks.
+    /// Every <see cref="GameScreen"/> on the same object is opened in Start, when the scene has a game session.
     /// </summary>
     [DefaultExecutionOrder(-50)]
     [RequireComponent(typeof(UIDocument))]
     public class GameUI : MonoBehaviour
     {
         private VisualElement root;
+        private bool isStarted;
+        private bool areScreensOpen;
+
+        /// <summary>Whole screen, below everything else: signs that follow objects in the world.</summary>
+        public VisualElement WorldArea { get; private set; }
 
         /// <summary>Top left: health, resources and tools.</summary>
         public VisualElement StatusArea { get; private set; }
@@ -19,7 +26,7 @@ namespace PGK.UI
         /// <summary>Top right: the current objective.</summary>
         public VisualElement ObjectiveArea { get; private set; }
 
-        /// <summary>Top centre: short messages.</summary>
+        /// <summary>Top centre: short messages. Add them through <see cref="Messages"/>.</summary>
         public VisualElement MessageArea { get; private set; }
 
         /// <summary>Bottom centre: buildings to place.</summary>
@@ -37,10 +44,17 @@ namespace PGK.UI
         /// <summary>One hint for the whole game, drawn above every place.</summary>
         public CursorTooltip Tooltip { get; private set; }
 
+        /// <summary>Short messages for the player, e.g. "+1 Drewno" or the reason of a refusal.</summary>
+        public MessageFeed Messages { get; private set; }
+
+        /// <summary>The running game, or null in a scene without one. Known from Start on.</summary>
+        public GameSession Session { get; private set; }
+
         private void OnEnable()
         {
             root = GetComponent<UIDocument>().rootVisualElement;
 
+            WorldArea = Find<VisualElement>("world-area");
             StatusArea = Find<VisualElement>("status-area");
             ObjectiveArea = Find<VisualElement>("objective-area");
             MessageArea = Find<VisualElement>("message-area");
@@ -49,6 +63,23 @@ namespace PGK.UI
             HintArea = Find<VisualElement>("hint-area");
             OverlayArea = Find<VisualElement>("overlay-area");
             Tooltip = Find<CursorTooltip>("tooltip");
+            Messages = new MessageFeed(MessageArea);
+
+            // The document builds its elements anew each time it is enabled, so the screens have to be opened again.
+            if (isStarted)
+                OpenScreens();
+        }
+
+        private void Start()
+        {
+            isStarted = true;
+            Session = FindAnyObjectByType<GameSession>();
+            OpenScreens();
+        }
+
+        private void OnDisable()
+        {
+            CloseScreens();
         }
 
         /// <summary>
@@ -68,6 +99,37 @@ namespace PGK.UI
         {
             var fromTop = new Vector2(screenPosition.x, Screen.height - screenPosition.y);
             return RuntimePanelUtils.ScreenToPanel(root.panel, fromTop);
+        }
+
+        private void OpenScreens()
+        {
+            // Without a game there is nothing to show. A missing hero has already been reported by the session.
+            if (Session == null || Session.Hero == null)
+                return;
+
+            areScreensOpen = true;
+            Session.Input.PointerOverUi = IsPointerOverUi;
+            foreach (GameScreen screen in GetComponents<GameScreen>())
+                screen.Open(this);
+        }
+
+        private void CloseScreens()
+        {
+            if (!areScreensOpen)
+                return;
+
+            areScreensOpen = false;
+            foreach (GameScreen screen in GetComponents<GameScreen>())
+                screen.Close();
+
+            // When the scene is closing, the session may already be gone.
+            if (Session != null)
+                Session.Input.PointerOverUi = null;
+        }
+
+        private bool IsPointerOverUi()
+        {
+            return Pointer.current != null && IsPointerOver(Pointer.current.position.ReadValue());
         }
 
         private T Find<T>(string elementName) where T : VisualElement
