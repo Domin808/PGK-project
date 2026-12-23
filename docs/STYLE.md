@@ -9,7 +9,9 @@ Kolory do modeli są też w `ArtSource/lib/palette.py`. Zmiana tutaj oznacza zmi
 - **Kształty:** grube, krótkie, lekko napompowane. Krawędzie zaokrąglone, bez ostrych kantów i cienkich elementów. Rzecz cieńsza niż 4 cm znika z 26 m.
 - **Bohater jest najbogatszy w szczegóły.** Teren i ozdoby mają spokojne, płaskie kolory i mniejszy kontrast.
 - **Jasne futro i ciemna czapka** to znak rozpoznawczy bohatera. Nie używaj kremowego obok brązu w ozdobach.
-- **Nie do przejścia** (woda, urwisko) jest zawsze wyraźnie ciemniejsze niż teren obok, z jasną krawędzią u góry lub pianą.
+- **Zasłonięty bohater** jest widoczny jako jednolita niebieska sylwetka `#2E9BF0`. Tego koloru nie używaj do niczego innego w świecie gry.
+- **Surowiec jest jaśniejszy lub żywszy od ozdoby.** Drzewo ma jasne liście, trawa do zbierania jest złota, skała ma rudą żyłę. Krzak i kępa kwiatów mają przygaszoną zieleń, a kwiaty są drobne.
+- **Nie do przejścia** (woda, urwisko) jest zawsze wyraźnie ciemniejsze niż teren obok. Wzdłuż wody biegnie biała piana, a wzdłuż górnej krawędzi urwiska wąski szary kamień, bo urwiska odwróconego od kamery inaczej nie widać.
 - **Efekty** są krótkie, małe i nie zasłaniają bohatera.
 - **Skała do kopania** jest kanciasta i ma rudą żyłę, a **luźne kamienie** do zbierania są okrągłe. Tej różnicy nie zacieraj.
 
@@ -41,6 +43,7 @@ Kamera: FOV 35°, 50° w dół, obrót 45°, odległość 14–45 m, zwykle 26 m
 | Drewno | jasne `#D0A06A`, zwykłe `#A26C3F`, ciemne `#6A4329`, świeże cięcie `#E3C08D`, strzecha `#C9A95C` |
 | Światło | świecące okna, latarnie i iskry `#FFD98A` |
 | Kamień | jasny `#A9AEB1`, zwykły `#7F868B`, ciemny `#565D64`, mech `#77854B`, urwisko `#6D645C` |
+| Sylwetka zasłoniętego bohatera | `#2E9BF0`, krycie 95% (tylko materiał, nie ma go w `palette.py`) |
 
 Grunt pod bohaterem jest jaśniejszy od jego czapki i kożucha. Dlatego duże powierzchnie to trawa, sucha trawa, piasek i śnieg, a ziemia i błoto tylko w plamach.
 
@@ -68,31 +71,35 @@ Teren tworzy generator: menu `PGK/Generate Island`, ustawienia w `Assets/_Projec
 
 - **Dwa biomy widać od razu:** na południu trawa i piasek, na północy śnieg i lód. Rozdziela je urwisko, a przejścia zaznacza ścieżka z odsłoniętej ziemi.
 - **Skała na terenie oznacza, że nie da się przejść.** Szary lub brązowy kolor urwiska dostaje tylko stok bardziej stromy niż 41°. Przejścia mają do 35°, a urwiska ponad 50°.
-- **Brzeg:** suchy piasek, pas mokrego piasku, biała piana, a dalej coraz ciemniejsza woda.
+- **Brzeg:** suchy piasek, pas mokrego piasku, biała piana, a dalej coraz ciemniejsza woda. Fale są półprzezroczyste i słabsze od białych kręgów łowiska, bo tylko ono jest na wodzie ważne.
 - **Kolory terenu** to mieszanki dwóch sąsiednich kolorów z palety świata, zapisane w `TerrainColors.png`. Po zmianie palety wygeneruj wyspę ponownie.
-- Plamy ziemi, suchej trawy i śniegu są duże. Pojedyncze trójkąty w innym kolorze wyglądają jak śmieci.
+- Plamy ziemi i suchej trawy są duże i przechodzą w siebie stopniowo. Sąsiednie trójkąty różnią się tylko trochę, bo ostre różnice robią z terenu maskowanie, w którym ginie bohater i surowce.
+- **Krawędź urwiska** (`CliffRims`) to cienki pasek bez kolidera, więc nie zmienia dróg. Pomija odcinki krótsze niż 8 m.
 
 ## Światło
 Gotowe światło to prefab `Assets/_Project/Art/Environment/EnvironmentLight.prefab`. W scenie nie może być drugiego słońca. Światło otoczenia i mgłę ustawia się w każdej scenie osobno (Window > Rendering > Lighting > Environment).
 
 | Ustawienie | Wartość |
 |---|---|
-| Słońce | `#FFF6E7`, siła 1,0, obrót (45, 72, 0), cienie miękkie |
+| Słońce | `#FFF6E7`, siła 1,0, obrót (45, 72, 0), cienie miękkie o sile 0,8 |
 | Światło otoczenia | tryb Color, `#C3D3ED` × 0,85, czyli `#A6B3C9` |
 | Mgła | liniowa, `#A9C6D6`, od 50 do 320 m |
 | Skybox i odbicia | brak |
 | Obróbka obrazu | poświata 0,1 od progu 1,1, winieta 0,2, kontrast +3, nasycenie +8, bez tonemappingu |
 
 - Słońce świeci zza lewego ramienia kamery, więc cienie idą na ekranie w prawo i w głąb, a ściana budynku z wejściem też dostaje światło.
-- Cienie są niebieskawe, nigdy czarne.
+- Cienie są niebieskawe, nigdy czarne. Przy pełnej sile cienie drzew były równie wyraźne jak same drzewa.
 - Przy słońcu mocniejszym niż 1,0 śnieg traci odcienie i robi się biały.
 - Mgła jest dobrana do kamery gry (14–45 m). Do widoku całej wyspy z daleka ją wyłącz.
 
 ## Materiały i modele
 - Przyroda, budynki i narzędzia używają jednego materiału `M_Palette` z teksturą palety. Kolor to miejsce w teksturze, więc nie ma osobnych materiałów na kolor.
-- Bohater ma własny materiał `M_Hero` i malowane tekstury (dzianina, pikowanie, futro), bo gracz patrzy na niego cały czas.
+- Bohater ma własny materiał `M_Hero` i malowane tekstury (dzianina, pikowanie, futro), bo gracz patrzy na niego cały czas. Świeci własnym kolorem z siłą 0,14, dzięki czemu w cieniu jest jaśniejszy od otoczenia.
+- Sylwetkę rysuje `M_HeroSilhouette` przez dwie funkcje Render Objects w `PGK_Renderer.asset`: `HeroVisibleMark` zaznacza widoczne części bohatera, a `HeroSilhouette` maluje resztę. Zasłona bliższa niż 0,6 m się nie liczy, więc sylwetka nie miga przy stopach ani w trawie.
+- Modele bohatera leżą na warstwie `Hero`, a narzędzia na `Ignore Raycast`. Narzędzie w dłoni nie zasłania bohatera, ale samo nie ma sylwetki, żeby kilof nie prześwitywał przez skałę przy każdym uderzeniu.
 - Pozostałe wyjątki: `M_Terrain` (teren z mieszankami kolorów), `M_Water` (ruchoma woda), `M_WarmGlow` (świecące okna i latarnie), `M_BuildSpark` (iskry przy budowie) oraz półprzezroczyste oznaczenia: podgląd budynku i znaczniki na ziemi.
 - Materiały są matowe: gładkość do 0,3, metaliczność 0. Wyjątki: oczy, klamra, lód i woda.
+- Korony drzew i zaspy mają ciemniejszy spód i jasny wierzch, a czapy śniegu na świerkach cień przy krawędzi. Dzięki temu bryłę widać także na tle w tym samym kolorze.
 - Nowy model statyczny zapisz w podfolderze `Models/` w `Assets/_Project/Art/`. Ustawienia importu i materiał `M_Palette` dostanie wtedy sam.
 - Modele powstają ze skryptów w `ArtSource/`, a wspólne funkcje są w `ArtSource/lib/`. Uruchomienie, na przykładzie bohatera:
   `blender -b --factory-startup -P ArtSource/Characters/hero.py -- --out <folder> --previews <folder>`

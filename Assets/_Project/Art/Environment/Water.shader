@@ -13,16 +13,17 @@ Shader "PGK/Water"
         [Header(Depth in metres)]
         _WaterDepth ("Depth of the water colour", Float) = 1.3
         _DeepDepth ("Depth of the deep colour", Float) = 5
-        _ShoreAlpha ("Opacity at the shore", Range(0, 1)) = 0.6
+        _ShoreAlpha ("Opacity at the shore", Range(0, 1)) = 0.78
 
         [Header(Foam)]
         _FoamDepth ("Depth of the foam edge", Float) = 0.05
         _WaveDepth ("Depth where waves start", Float) = 0.95
-        _WaveCount ("Waves at once", Float) = 2.2
+        _WaveCount ("Waves at once", Float) = 1.7
+        _WaveStrength ("Wave strength", Range(0, 1)) = 0.42
         _WaveSpeed ("Wave speed", Float) = 0.14
 
         [Header(Ripples)]
-        _RippleStrength ("Ripple strength", Range(0, 1)) = 0.07
+        _RippleStrength ("Ripple strength", Range(0, 1)) = 0.045
         _RippleSize ("Ripple size", Float) = 3.4
     }
 
@@ -59,6 +60,7 @@ Shader "PGK/Water"
                 float _FoamDepth;
                 float _WaveDepth;
                 float _WaveCount;
+                float _WaveStrength;
                 float _WaveSpeed;
                 float _RippleStrength;
                 float _RippleSize;
@@ -152,7 +154,8 @@ Shader "PGK/Water"
 
                 float edge = _FoamDepth * (0.6 + 0.8 * Noise(position * 0.8 + _Time.y * 0.12) + 0.25 * sin(_Time.y * 0.9));
                 float foam = smoothstep(edge + 0.02, edge, depth);
-                foam = max(foam, 0.75 * ShoreWaves(position, depth));
+                // Weaker than the rings of a fishing spot, which is the only thing on the water worth noticing.
+                foam = max(foam, _WaveStrength * ShoreWaves(position, depth));
                 color = lerp(color, _FoamColor.rgb, foam);
                 alpha = max(alpha, foam);
 

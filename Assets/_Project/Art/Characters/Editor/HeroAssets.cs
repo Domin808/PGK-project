@@ -17,10 +17,12 @@ namespace PGK.EditorTools
         const string MarkerFolder = "Assets/_Project/Art/Characters/Markers/";
         const string ModelPath = HeroFolder + "Hero.fbx";
         const string MaterialPath = HeroFolder + "M_Hero.mat";
+        const string SilhouettePath = HeroFolder + "M_HeroSilhouette.mat";
         const string ControllerPath = HeroFolder + "Hero.controller";
         const string PrefabPath = HeroFolder + "HeroVisual.prefab";
 
         const float BlendSeconds = 0.12f;
+        const float HeroGlow = 0.14f;
         const float OrderMarkerSeconds = 0.8f;
         const float MarkerSpread = 1.8f; // margin around the picture, so it can bend on slopes; see GroundMarker.shader
 
@@ -96,6 +98,7 @@ namespace PGK.EditorTools
         {
             AssetDatabase.Refresh();
             BuildMaterial();
+            BuildSilhouetteMaterial();
             AssetDatabase.ImportAsset(ModelPath, ImportAssetOptions.ForceUpdate);
             BuildPrefab(BuildController());
             BuildSelectionRing();
@@ -133,9 +136,23 @@ namespace PGK.EditorTools
             material.SetTexture("_OcclusionMap", mask); // occlusion in G
             material.SetFloat("_Smoothness", 1);
             material.SetFloat("_OcclusionStrength", 1);
+            // A little of his own light: under trees and in the shadow of a house he stays brighter than what is around him.
+            material.SetTexture("_EmissionMap", Load<Texture2D>(HeroFolder + "Hero_BaseColor.png"));
+            material.SetColor("_EmissionColor", new Color(HeroGlow, HeroGlow, HeroGlow));
+            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            material.EnableKeyword("_EMISSION");
             material.EnableKeyword("_NORMALMAP");
             material.EnableKeyword("_METALLICSPECGLOSSMAP");
             material.EnableKeyword("_OCCLUSIONMAP");
+        }
+
+        /// <summary>Used by the two Render Objects features in PGK_Renderer.asset, which draw the covered hero.</summary>
+        static void BuildSilhouetteMaterial()
+        {
+            var material = MaterialAt(SilhouettePath, "PGK/Hero Silhouette");
+            ColorUtility.TryParseHtmlString("#2E9BF0F2", out var color); // stands out from snow, roofs and trees
+            material.SetColor("_BaseColor", color);
+            material.SetFloat("_MinCover", 0.6f);
         }
 
         static AnimatorController BuildController()
@@ -206,7 +223,10 @@ namespace PGK.EditorTools
 
             Find("Worn_SatchelPack").gameObject.SetActive(false);
             foreach (var renderer in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
                 renderer.updateWhenOffscreen = true; // keeps the bounds right when he leans far out with a tool
+                renderer.gameObject.layer = LayerMask.NameToLayer("Hero"); // only this layer has a silhouette
+            }
 
             var hand = Find("Hand_R");
             var socket = hand.Find("Socket_HandR");

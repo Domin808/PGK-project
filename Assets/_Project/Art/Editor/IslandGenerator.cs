@@ -16,6 +16,7 @@ namespace PGK.EditorTools
         private const string Folder = StaticModels.ArtFolder + "Environment/";
         private const string MeshFolder = Folder + "Meshes";
         private const string IceCracksPath = MeshFolder + "/IceCracks.asset";
+        private const string CliffRimsPath = MeshFolder + "/CliffRims.asset";
         private const string ShapePath = Folder + "IslandShape.asset";
         private const string PrefabPath = Folder + "Island.prefab";
         private const string TexturePath = Folder + "TerrainColors.png";
@@ -46,6 +47,7 @@ namespace PGK.EditorTools
             {
                 BuildGround(shape, terrain, island.transform);
                 BuildIceCracks(shape, island.transform);
+                BuildCliffRims(shape, terrain, island.transform);
                 BuildWater(layout, island.transform);
                 new IslandDecorations(shape, terrain, AddChild(island.transform, "Decorations")).PlaceAll();
                 PrefabUtility.SaveAsPrefabAsset(island, PrefabPath);
@@ -64,7 +66,7 @@ namespace PGK.EditorTools
             Material material = LoadTerrainMaterial();
             Transform ground = AddChild(parent, "Ground");
             var colors = new IslandColors(shape);
-            var saved = new HashSet<string> { IceCracksPath };
+            var saved = new HashSet<string> { IceCracksPath, CliffRimsPath };
 
             foreach (KeyValuePair<Vector2Int, List<IslandTerrain.Triangle>> chunk in SplitIntoChunks(shape, terrain))
             {
@@ -161,9 +163,22 @@ namespace PGK.EditorTools
             int count = cracks.Vertices.Count;
             Mesh mesh = SaveMesh(IceCracksPath, cracks.Vertices, Repeat(Vector3.up, count), Repeat(IslandColors.IceCrackUv, count), cracks.Indices);
 
-            GameObject ice = AddChild(parent, "IceCracks").gameObject;
-            ice.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = ice.AddComponent<MeshRenderer>();
+            AddOverlay(parent, "IceCracks", mesh);
+        }
+
+        private static void BuildCliffRims(IslandShape shape, IslandTerrain terrain, Transform parent)
+        {
+            var rims = new CliffRims(shape, terrain);
+            Mesh mesh = SaveMesh(CliffRimsPath, rims.Vertices, Repeat(Vector3.up, rims.Vertices.Count), rims.Uvs, rims.Indices);
+            AddOverlay(parent, "CliffRims", mesh);
+        }
+
+        /// <summary>A thin picture on the ground without a collider, so it changes neither paths nor clicks.</summary>
+        private static void AddOverlay(Transform parent, string name, Mesh mesh)
+        {
+            GameObject overlay = AddChild(parent, name).gameObject;
+            overlay.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = overlay.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = LoadTerrainMaterial();
             renderer.shadowCastingMode = ShadowCastingMode.Off;
         }
