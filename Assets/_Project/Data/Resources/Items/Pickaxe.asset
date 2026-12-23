@@ -15,12 +15,12 @@ MonoBehaviour:
   id: 
   displayName: Kilof
   description: "Rozbija ska\u0142y."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bab456621cfdcc648b89c5e3cfaa4acf, type: 3}
   sortOrder: 80
   unique: 1
   carryBonus: 0
   healAmount: 0
   toolKind: {fileID: 11400000, guid: 1fce481272c654944b2cf9675a853e58, type: 2}
   toolPower: 1
-  heldPrefab: {fileID: 0}
+  heldPrefab: {fileID: 4205403572564969737, guid: ba44f3bd75175bc4a95eb33b75faad73, type: 3}
   wornPartName: 

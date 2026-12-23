@@ -15,12 +15,12 @@ MonoBehaviour:
   id: 
   displayName: "Solidna w\u0119dka"
   description: "\u0141owi ryby znacznie szybciej ni\u017C stara w\u0119dka."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 07a8ba19eacde0c47b4525a0a5b7e80a, type: 3}
   sortOrder: 90
   unique: 1
   carryBonus: 0
   healAmount: 0
   toolKind: {fileID: 11400000, guid: cc6be90bd5266cc4ca4ae7cafa050b21, type: 2}
   toolPower: 2
-  heldPrefab: {fileID: 0}
+  heldPrefab: {fileID: 6736794141378567281, guid: be7df85ddea9ad9459cd10c6f29432d7, type: 3}
   wornPartName: 

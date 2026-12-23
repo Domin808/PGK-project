@@ -15,12 +15,12 @@ MonoBehaviour:
   id: 
   displayName: Solidna siekiera
   description: "\u015Acina drzewa znacznie szybciej ni\u017C zwyk\u0142a siekiera."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 323bf2670bc71f94d99ea635fafd92c2, type: 3}
   sortOrder: 100
   unique: 1
   carryBonus: 0
   healAmount: 0
   toolKind: {fileID: 11400000, guid: 623f49600b193a442b988501997dcaf5, type: 2}
   toolPower: 2
-  heldPrefab: {fileID: 0}
+  heldPrefab: {fileID: 1709435597957683001, guid: 60345bbee8cdca1429806e944c2377c7, type: 3}
   wornPartName: 

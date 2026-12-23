@@ -15,12 +15,12 @@ MonoBehaviour:
   id: 
   displayName: Siekiera
   description: "\u015Acina drzewa."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c355024684073b542b99e2d47feec2a4, type: 3}
   sortOrder: 50
   unique: 1
   carryBonus: 0
   healAmount: 0
   toolKind: {fileID: 11400000, guid: 623f49600b193a442b988501997dcaf5, type: 2}
   toolPower: 1
-  heldPrefab: {fileID: 0}
+  heldPrefab: {fileID: 3845501023109675715, guid: bc16864dd1016a346893ea0710e0c1e0, type: 3}
   wornPartName: 
