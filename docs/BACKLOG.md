@@ -91,12 +91,12 @@ Pasek zdrowia, surowce, komunikaty, lista celów i pauza w jednym motywie.
 - [x] Kliknięcie w okno nie wydaje rozkazu bohaterowi
 
 ### T-011 Grywalna wersja 0.1
-Osoba: Domin808 | Obszar: kod, grafika, testy, wydanie | Stan: w testach | Zależy od: T-005, T-006, T-007, T-008, T-009, T-010
+Osoba: Domin808 | Obszar: kod, grafika, testy, wydanie | Stan: gotowe | Zależy od: T-005, T-006, T-007, T-008, T-009, T-010
 Wszystko złożone w jednej scenie i zbudowane na Windows.
 - [x] Da się przejść wszystkie cele od skrzyni do drewnianej chaty
 - [x] Automatyczny test przechodzi tę samą drogę
 - [x] Nowy surowiec, narzędzie, przepis i budynek z poziomami działają po dodaniu samych plików danych
-- [ ] Wersja na Windows uruchamia się i działa bez edytora
+- [x] Wersja na Windows uruchamia się i działa bez edytora
 
 ## Następne: trzy części do podziału
 
