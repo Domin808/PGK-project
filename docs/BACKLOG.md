@@ -12,6 +12,8 @@ Co i po co, w jednym lub dwóch zdaniach.
 - [ ] Kryterium, na które można odpowiedzieć „tak” albo „nie”
 ```
 
+Zadanie może mieć kilka obszarów, np. `kod, UI, testy`.
+
 ## Teraz
 
 ### T-001 Odpowiedzi na pytania z GDD
