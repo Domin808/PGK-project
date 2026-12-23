@@ -7,7 +7,7 @@ Format zadania:
 
 ```
 ### T-000 Krótki tytuł
-Osoba: – | Obszar: projekt / kod / UI / testy / wydanie | Stan: do zrobienia | Zależy od: brak
+Osoba: – | Obszar: projekt / kod / grafika / UI / testy / wydanie | Stan: do zrobienia | Zależy od: brak
 Co i po co, w jednym lub dwóch zdaniach.
 - [ ] Kryterium, na które można odpowiedzieć „tak” albo „nie”
 ```
